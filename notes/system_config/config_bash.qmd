@@ -1,0 +1,142 @@
+---
+title: Bash 설정
+date: 2026-12-05
+categories:
+    - bash
+    - config
+toc: true
+toc-expand: true
+reference-location: margin
+---
+
+bash 설정 파일에 대해 요약하고 사용자 설정 예시 
+
+::: {.callout-note}
+
+## 셸의 종류
+
+-  로그인 셸(ligin shell): 로그인 할 때 자동으로 실행되는 bash
+-  대회형 셸(interactive shell): 로그인 후 터미널에서 별도로 실행한 bash
+
+:::
+
+## 설정 파일
+
+`profile`, `bash_profile`, `bashrc.bashrc`, `bashrc`, `bash_login`, `bash_logout` 이 사용됨
+
+### 시스템 설정
+
+시스템 수준의 설정 파일들은 `/etc` 폴더에 있음 
+
+-  `/etc/profile`
+-  `/etc/profile.d/*.sh`
+-  `/etc/bashrc.bashrc`, `/etc/bashrc`
+
+### 사용자 설정
+
+사용자 수준의 설정 파일들은 사용자 홈 `~` 디렉토리에 있음
+
+-  로그인 셸인 경우: `.bash_profile`, `.bash_login`, `.profile`
+-  대화형 셸인 경우: `.bashrc`
+-  로그인 셸 종료시: `.bash_logout`
+
+### 적용 순서
+
+-  로그인 셸:
+    1.  시스템 수준의 설정 `/etc/profile`, `/etc/profile.d/*.sh`
+    1.  사용자 수준의 설정[^1] `~/.bash_profile`, `~/.bash_login`, `~/.profile`
+    1.  로그아웃 시 `~/.bash_logout` 후 `/etc/bash_logout`
+
+[^1]: 세 개의 파일 중 나열된 순서대로 하나만 적용
+
+-  대화형 셸:
+    1.  시스템 수준의 설정 `/etc/bashrc`
+    1.  사용자 수준의 설정[^2] `~/.bashrc`
+
+[^2]: 보통 로그인 셸 설정 파일에서 읽고 실행되도록 설정(대화형 셸 용이지만 로그인 셸에서도 적용)
+
+## 사용자 설정 예시
+
+bash 배포판에서 관리하는 설정 들을 유지하기 위해 `.bashrc` 맨 아래 줄에서 사용자 설정을 불러 들임
+
+```bash
+    # file: ~/.bashrc 맨 아래 줄에 추가
+
+    [ -f ~/.config/bash/bashrc ] && . ~/.config/bash/bashrc
+```
+
+### bashrc
+
+```bash
+    # file: ~/.config/bash/bashrc
+    #       $XDG_CONFIG_HOME/bash/bashrc
+    # set history file
+    if [ -z "${XDG_STATE_HOME:-}" ]; then
+    export XDG_STATE_HOME="$HOME/.local/state"
+    fi
+    mkdir -p "$XDG_STATE_HOME/bash"
+    export HISTFILE="$XDG_STATE_HOME/bash/history"
+    # set history options
+    shopt -s histappend
+    shopt -s cmdhist
+    shopt -s histverify
+    HISTCONTROL=ignoreboth:erasedups
+    HISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'
+    HISTTIMEFORMAT='%F %T  '
+    PROMPT_COMMAND='history -a'
+
+    # set bash options
+    shopt -s autocd
+    shopt -s cdspell 
+    shopt -s dirspell
+    shopt -s nocaseglob
+
+    # set completion key bindings
+    if [ -f "$XDG_CONFIG_HOME/bash/inputrc" ]; then
+    bind -f "$XDG_CONFIG_HOME/bash/inputrc"
+    fi
+
+    # set aliases
+    alias grep='grep --color=auto'
+
+    # set manpager and define help function for --help
+    if command -v bat >/dev/null 2>&1; then
+    export MANPAGER="sh -c 'col -bx | bat -plman'"
+    export MANROFFOPT="-c"
+    help() {
+        "$@" --help 2>&1 | bat -plhelp 
+    }
+    fi
+
+    # setup shell integration for command line utilities
+    [ command -v fzf >/dev/null 2>&1 ] || eval "$(fzf --bash)"
+    [ command -v zoxide >/dev/null 2>&1 ] || eval "$(zoxide init bash)"
+```
+
+### inputrc
+
+```bash
+    # file: ~/.config/bash/inputrc
+    #       $XDG_CONFIG_HOME/bash/inputrc
+    # set completions
+    set completion-ignore-case on
+    set completion-map-case on
+    set show-all-if-ambiguous on
+    set menu-complete-display-prefix on
+    set mark-directories on
+    "\t": menu-complete
+```
+
+## 추천 유틸리티
+
+### [fzf](https://github.com/junegunn/fzf)
+
+a general-purpose command-line fuzzy finder and an interactive terminal toolkit
+
+### [zoxide](https://github.com/ajeetdsouza/zoxide)
+
+a smarter cd command, inspired by z and autojump
+
+### [bat](https://github.com/sharkdp/bat)
+
+a cat(1) clone with syntax highlighting and Git integration

@@ -34,8 +34,8 @@ toc-expand: true
 -  한글 입력기 설치
 
 ```bash
-sudo update
-sudo apt install fcitx5-hangeul
+    sudo update
+    sudo apt install fcitx5-hangeul
 ```
 
 -  한글 입력기 설정
@@ -45,17 +45,17 @@ sudo apt install fcitx5-hangeul
 ## 1. 기본 설치
 
 ```bash
-# 저장소 업데이트
-sudo apt update
-# 기본설치 vi 제거
-sudo apt remove vim-tiny
-# vim 및 기타 유틸리티 설치
-sudo apt install vim-nox fzf zoxide ripgrep bat wl-clipboard
-# batcat으로 설치되었는지 확인(출력 없으면 bat으로 설치)
-command -v batcat
-# 출력결과(/usr/bin/batcat) bat으로 링크
-mkdir -p ~/.local/bin
-ln -s "$(command -v batcat)" ~/.local/bin/bat
+    # 저장소 업데이트
+    sudo apt update
+    # 기본설치 vi 제거
+    sudo apt remove vim-tiny
+    # vim 및 기타 유틸리티 설치
+    sudo apt install vim-nox fzf zoxide ripgrep bat wl-clipboard
+    # batcat으로 설치되었는지 확인(출력 없으면 bat으로 설치)
+    command -v batcat
+    # 출력결과(/usr/bin/batcat) bat으로 링크
+    mkdir -p ~/.local/bin
+    ln -s "$(command -v batcat)" ~/.local/bin/bat
 ```
 
 ## 2. bash 설정
@@ -63,59 +63,59 @@ ln -s "$(command -v batcat)" ~/.local/bin/bat
 -  `$XDG_CONFIG_HOME/bash/bashrc`
 
 ```bash
-# set history file
-if [ -z "${XDG_STATE_HOME:-}" ]; then
-  export XDG_STATE_HOME="$HOME/.local/state"
-fi
-mkdir -p "$XDG_STATE_HOME/bash"
-export HISTFILE="$XDG_STATE_HOME/bash/history"
-# set history options
-shopt -s histappend
-shopt -s cmdhist
-shopt -s histverify
-HISTCONTROL=ignoreboth:erasedups
-HISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'
-HISTTIMEFORMAT='%F %T  '
-PROMPT_COMMAND='history -a'
+    # set history file
+    if [ -z "${XDG_STATE_HOME:-}" ]; then
+    export XDG_STATE_HOME="$HOME/.local/state"
+    fi
+    mkdir -p "$XDG_STATE_HOME/bash"
+    export HISTFILE="$XDG_STATE_HOME/bash/history"
+    # set history options
+    shopt -s histappend
+    shopt -s cmdhist
+    shopt -s histverify
+    HISTCONTROL=ignoreboth:erasedups
+    HISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'
+    HISTTIMEFORMAT='%F %T  '
+    PROMPT_COMMAND='history -a'
 
-# set bash options
-shopt -s autocd
-shopt -s cdspell 
-shopt -s dirspell
-shopt -s nocaseglob
+    # set bash options
+    shopt -s autocd
+    shopt -s cdspell 
+    shopt -s dirspell
+    shopt -s nocaseglob
 
-# set completion key bindings
-if [ -f "$XDG_CONFIG_HOME/bash/inputrc" ]; then
-  bind -f "$XDG_CONFIG_HOME/bash/inputrc"
-fi
+    # set completion key bindings
+    if [ -f "$XDG_CONFIG_HOME/bash/inputrc" ]; then
+    bind -f "$XDG_CONFIG_HOME/bash/inputrc"
+    fi
 
-# set aliases
-alias grep='grep --color=auto'
+    # set aliases
+    alias grep='grep --color=auto'
 
-# set manpager and define help function for --help
-if command -v bat >/dev/null 2>&1; then
-  export MANPAGER="sh -c 'col -bx | bat -plman'"
-  export MANROFFOPT="-c"
-  help() {
-    "$@" --help 2>&1 | bat -plhelp 
-  }
-fi
+    # set manpager and define help function for --help
+    if command -v bat >/dev/null 2>&1; then
+    export MANPAGER="sh -c 'col -bx | bat -plman'"
+    export MANROFFOPT="-c"
+    help() {
+        "$@" --help 2>&1 | bat -plhelp 
+    }
+    fi
 
-# setup shell integration for command line utilities
-[ command -v fzf >/dev/null 2>&1 ] || eval "$(fzf --bash)"
-[ command -v zoxide >/dev/null 2>&1 ] || eval "$(zoxide init bash)"
+    # setup shell integration for command line utilities
+    [ command -v fzf >/dev/null 2>&1 ] || eval "$(fzf --bash)"
+    [ command -v zoxide >/dev/null 2>&1 ] || eval "$(zoxide init bash)"
 ```
 
 -  `$XDG_CONFIG_HOME/bash/inputrc`
 
 ```bash
-# set completions
-set completion-ignore-case on
-set completion-map-case on
-set show-all-if-ambiguous on
-set menu-complete-display-prefix on
-set mark-directories on
-"\t": menu-complete
+    # set completions
+    set completion-ignore-case on
+    set completion-map-case on
+    set show-all-if-ambiguous on
+    set menu-complete-display-prefix on
+    set mark-directories on
+    "\t": menu-complete
 ```
 
 ## 3. vim 설정
@@ -127,44 +127,44 @@ set mark-directories on
 -  `$XDG_CONFIG_HOME/vim/vimrc`
 
 ```txt
-" apply default configurations
-source $VIMRUNTIME/vimrc_example.vim
-" and xdg base directory specification
-source $XDG_CONFIG_HOME/vim/xdg.vim
+    " apply default configurations
+    source $VIMRUNTIME/vimrc_example.vim
+    " and xdg base directory specification
+    source $XDG_CONFIG_HOME/vim/xdg.vim
 
-" ----- set options
-set number
-set laststatus=2
+    " ----- set options
+    set number
+    set laststatus=2
 
-" ----- set plugins using vim-plug
-call plug#begin()
+    " ----- set plugins using vim-plug
+    call plug#begin()
 
-Plug 'itchyny/lightline.vim'
+    Plug 'itchyny/lightline.vim'
 
-Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
-Plug 'junegunn/fzf.vim'
+    Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+    Plug 'junegunn/fzf.vim'
 
-call plug#end()
+    call plug#end()
 
-" ----- set key bindings
-let mapleader = " "
+    " ----- set key bindings
+    let mapleader = " "
 
-" for netrw
-nnoremap <leader>cd :Ex<CR>
+    " for netrw
+    nnoremap <leader>cd :Ex<CR>
 
-" for fzf.vim
-nnoremap <leader>ft :Files<CR>
-nnoremap <leader>fr :History<CR>
-nnoremap <leader>fb :Buffers<CR>
-nnoremap <leader>fw :Windows<CR>
-nnoremap <leader>fm :Marks<CR>
-" for Ripgrep
-nnoremap <leader>rg :Rg<Space>
+    " for fzf.vim
+    nnoremap <leader>ft :Files<CR>
+    nnoremap <leader>fr :History<CR>
+    nnoremap <leader>fb :Buffers<CR>
+    nnoremap <leader>fw :Windows<CR>
+    nnoremap <leader>fm :Marks<CR>
+    " for Ripgrep
+    nnoremap <leader>rg :Rg<Space>
 
-" for wl-copy, wl-paste
-xnoremap <leader>y y:call system('wl-copy', @")<CR>
-nnoremap <leader>Y :.w !wl-copy<CR><CR>
-nnoremap <leader>p :read !wl-paste --no-newline<CR>
+    " for wl-copy, wl-paste
+    xnoremap <leader>y y:call system('wl-copy', @")<CR>
+    nnoremap <leader>Y :.w !wl-copy<CR><CR>
+    nnoremap <leader>p :read !wl-paste --no-newline<CR>
 ```
 
 ## 4. R 개발환경
@@ -172,24 +172,24 @@ nnoremap <leader>p :read !wl-paste --no-newline<CR>
 ### R 및 기본 개발 도구
 
 ```bash
-sudo update
-sudo apt install -y r-base r-base-dev build-essential
+    sudo update
+    sudo apt install -y r-base r-base-dev build-essential
 ```
 
 ### 패키지 관리 도구
 
 -  `git`, `curl`, `wget` 은 배포판에 포함되어 있을 수도 있음
--  아래 나열된 리이브러리 외에도 필요한 추가 라이브러리 있을 수 있음
+-  아래 나열된 라이브러리 외에도 필요한 추가 라이브러리 있을 수 있음
 -  다른 라이브러리들은 R에서 패키지 설치 전에 확인 후 설치(`pak` 사용)
 
 ```bash
-sudo apt update
-sudo apt install gfortran cmake xml2 ragg pandoc \
-  libcurl4-openssl-dev libssl-dev libxlm2-dev \
-  libfontconfig1-dev libfreetype6-dev libpng-dev \
-  libtiff5-dev libjpeg-dev libicu-dev \
-  libpq-dev libsqlite3-dev libmariadb-dev \
-  libsaas-dev libgit2-dev
+    sudo apt update
+    sudo apt install gfortran cmake xml2 ragg pandoc \
+    libcurl4-openssl-dev libssl-dev libxlm2-dev \
+    libfontconfig1-dev libfreetype6-dev libpng-dev \
+    libtiff5-dev libjpeg-dev libicu-dev \
+    libpq-dev libsqlite3-dev libmariadb-dev \
+    libsaas-dev libgit2-dev
 ```
 
 ### R 패키지
@@ -201,24 +201,24 @@ sudo apt install gfortran cmake xml2 ragg pandoc \
 -  도움을 줄 수 있는 패키지 `pak`을 가장 먼저 설치
 
 ```bash
-# 터미널: R 시작
-R
-# R 종료
-> q()
+    # 터미널: R 시작
+    R
+    # R 종료
+    > q()
 ```
 
 ```r
-# R 콘솔: package "pak" 설치
-> install.packages("pak")
-# 에러가 나는지 잘 보고, 필요하면 시스템 라이브러를 추가 설치
-# 설치 완료 후 pak 패키지가 필요한 나머지 패키지들 추가 설치
-> pak::pak_install_eatra()
+    # R 콘솔: package "pak" 설치
+    > install.packages("pak")
+    # 에러가 나는지 잘 보고, 필요하면 시스템 라이브러를 추가 설치
+    # 설치 완료 후 pak 패키지가 필요한 나머지 패키지들 추가 설치
+    > pak::pak_install_eatra()
 ```
 
 -  이후 R 콘솔에서 패키지 설치 전 `system dependencies`를 확인 후 설치
 
 ```r
-> pak::pkg_sysreqs("package_name")
+    > pak::pkg_sysreqs("package_name")
 ```
 
 #### RCpp, languageserver, jgt, tidyverse
@@ -231,8 +231,8 @@ R
 [Quarto > Get Started](https://quarto.org/docs/get-started/)에서 다운로드  및 설치
 
 ```bash
-sudo update
-sudo apt install ./quarto-1.11.9-linux-amd64.deb
+    sudo update
+    sudo apt install ./quarto-1.11.9-linux-amd64.deb
 ```
 
 ### VSCode
@@ -240,8 +240,8 @@ sudo apt install ./quarto-1.11.9-linux-amd64.deb
 [Visual Studio Code](https://code.visualstudio.com/)에서 다운로드 및 설치
 
 ```bash
-sudo update
-sudo apt install ./code_1.149.0-17967719_amd64.deb
+    sudo update
+    sudo apt install ./code_1.149.0-17967719_amd64.deb
 ```
 
 ### RStudio
@@ -249,8 +249,8 @@ sudo apt install ./code_1.149.0-17967719_amd64.deb
 [Introduction > Download RStudio](https://docs.posit.co/ide/user/download.html)에서 다운로드 및 설치
 
 ```bash
-sudo update
-sudo apt install ./rstudio-2026.11.1-204-amd64
+    sudo update
+    sudo apt install ./rstudio-2026.11.1-204-amd64
 ```
 
 ## 5. GUI 프로그램
@@ -259,7 +259,7 @@ sudo apt install ./rstudio-2026.11.1-204-amd64
 
 -  로컬 기기에 비공개로 노트 저장 (Sync는 유료 서비스 이용)
 -  노트간 연결로 본인만의 지식정보시스템 구축(KMS, 2nd brain)
--  Git cimmunity plugin 사용하면 무료로 노트 연동할 수 있음
+-  Git community plugin 사용하면 무료로 노트 연동할 수 있음
 
 [Sharpen your thinking: The free and flexible app for your private thoughts](https://obsidian.md)
 
