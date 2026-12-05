@@ -3,7 +3,9 @@
     "listing": "/index.html",
     "items": [
       "/notes/system_config/config_bash.html",
-      "/notes/system_config/SurfaceGo.html"
+      "/notes/Quarto/Markdown/table.html",
+      "/notes/system_config/SurfaceGo.html",
+      "/notes/Quarto/Markdown/markdown.html"
     ]
   }
 ]

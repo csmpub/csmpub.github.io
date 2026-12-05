@@ -1,19 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.csmpub.com/notes/system_config/config_bash.html</loc>
-    <lastmod>2026-12-05T07:23:06.517Z</lastmod>
+    <loc>https://www.csmpub.com/notes/Quarto/Markdown/table.html</loc>
+    <lastmod>2026-12-05T13:06:11.273Z</lastmod>
   </url>
   <url>
-    <loc>https://www.csmpub.com/index.html</loc>
-    <lastmod>2026-12-05T07:23:50.009Z</lastmod>
+    <loc>https://www.csmpub.com/notes/Quarto/intro.html</loc>
+    <lastmod>2026-12-05T10:08:57.205Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.csmpub.com/notes/system_config/SurfaceGo.html</loc>
+    <lastmod>2026-12-05T07:21:18.583Z</lastmod>
   </url>
   <url>
     <loc>https://www.csmpub.com/drafts/수학자는_끝인가.html</loc>
     <lastmod>2026-11-26T08:55:35.171Z</lastmod>
   </url>
   <url>
-    <loc>https://www.csmpub.com/notes/system_config/SurfaceGo.html</loc>
-    <lastmod>2026-12-05T07:21:18.583Z</lastmod>
+    <loc>https://www.csmpub.com/index.html</loc>
+    <lastmod>2026-12-05T12:28:52.470Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.csmpub.com/notes/system_config/config_bash.html</loc>
+    <lastmod>2026-12-05T07:23:06.517Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.csmpub.com/notes/Quarto/Markdown/markdown.html</loc>
+    <lastmod>2026-12-05T10:11:05.358Z</lastmod>
   </url>
 </urlset>

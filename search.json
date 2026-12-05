@@ -1,58 +1,188 @@
 [
   {
-    "objectID": "notes/system_config/config_bash.html",
-    "href": "notes/system_config/config_bash.html",
-    "title": "Bash 설정",
+    "objectID": "notes/Quarto/Markdown/table.html",
+    "href": "notes/Quarto/Markdown/table.html",
+    "title": "Quarto 표",
     "section": "",
-    "text": "bash 설정 파일에 대해 요약하고 사용자 설정 예시",
+    "text": "markdown, list, grid, html table 및 사용자 설정 등\nQuarto &gt; Guide &gt; Authoring &gt; Tables",
     "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Bash 설정"
+      "종합장",
+      "Quarto",
+      "Markdown",
+      "Quarto 표"
     ]
   },
   {
-    "objectID": "notes/system_config/config_bash.html#설정-파일",
-    "href": "notes/system_config/config_bash.html#설정-파일",
-    "title": "Bash 설정",
-    "section": "설정 파일",
-    "text": "설정 파일\nprofile, bash_profile, bashrc.bashrc, bashrc, bash_login, bash_logout 이 사용됨\n\n시스템 설정\n시스템 수준의 설정 파일들은 /etc 폴더에 있음\n\n/etc/profile\n/etc/profile.d/*.sh\n/etc/bashrc.bashrc, /etc/bashrc\n\n\n\n사용자 설정\n사용자 수준의 설정 파일들은 사용자 홈 ~ 디렉토리에 있음\n\n로그인 셸인 경우: .bash_profile, .bash_login, .profile\n대화형 셸인 경우: .bashrc\n로그인 셸 종료시: .bash_logout\n\n\n\n적용 순서\n\n로그인 셸:\n\n시스템 수준의 설정 /etc/profile, /etc/profile.d/*.sh\n사용자 수준의 설정1 ~/.bash_profile, ~/.bash_login, ~/.profile\n로그아웃 시 ~/.bash_logout 후 /etc/bash_logout\n\n\n1 세 개의 파일 중 나열된 순서대로 하나만 적용\n대화형 셸:\n\n시스템 수준의 설정 /etc/bashrc\n사용자 수준의 설정2 ~/.bashrc\n\n\n2 보통 로그인 셸 설정 파일에서 읽고 실행되도록 설정(대화형 셸 용이지만 로그인 셸에서도 적용)",
+    "objectID": "notes/Quarto/Markdown/table.html#markdown-table",
+    "href": "notes/Quarto/Markdown/table.html#markdown-table",
+    "title": "Quarto 표",
+    "section": "Markdown table",
+    "text": "Markdown table\n\n형식\n| 기본      | 왼쪽  | 중앙    | 오른쪽  |\n|----------|:-----|:------:|------:|\n| 항목      | 스펙  |   단위  |  45.3 |\n\n: table cation {#tbl-refs tbl-colwidths=\"[55, 15, 15, 15]\" .bootstrap .class}\n\n세부 내용은 @tbl-refs 참조.\n\n\n\n\n\n\n힌트사용 가능한 bootstrap class\n\n\n\n“primary”, “secondary”, “success”, “danger”, “warning”, “info”, “light”, “dark”, “striped”, “hover”, “active”, “bordered”, “borderless”, “sm”, “responsive”, “responsive-sm”, “responsive-md”, “responsive-lg”, “responsive-xl”, “responsive-xxl”\n\n\n\n\n문법\n\n맨 앞과 맨 뒤의 |은 생략 가능하며 정렬은 무관함\n셀은 문단이나 리스트 같은 블록 요소를 가질 수 없으며 여러 줄로 확장할 수 없음\n열 너비보다 넓은 행이 있는 경우 테이블은 전체 텍스트 너비를 차지하고 셀 내용은 래핑\n이때 상대 셀 너비는 테이블 헤더와 테이블 본문을 구분하는 줄의 대시 수에 따라 결정\n---|- 인 경우 첫번째 열은 3/4, 두번째 열은 1/4 차지\n컬럼 폭은 표 하부 캡션에 tbl-colwidth=\"[pct1, pct2]\"로 지정하거나 문서 yml에서 설정\n\n---\ntbl-colwidths: [75, 25]\n---\n\n상호 참조하려면 표 하부 캡션에 #tbl-을 포함하고, 참조할 때는 @tbl- 사용\n코드 청크로 생성된 표를 상호참조 할 때는 tbl- 라벨을 포함\n\n#| label: tbl-refs\n#| tbl-cap: table to be referenced\n\n서브 표는 div를 생성하여 구분\n\n::: {#tbl-panel layout-ncol=2}\n\n: 첫번째 작은 표 {#tbl-first}\n\n열11 | 열12 | 열13\n----|---|---\nA | B | C\nD | E | F\n\n: 작은 표 두번째 {#tbl-second}\n\n열21 | 열22 | 열23\n----|---|---\n11 | 15 | 20\n30 | 40 | 50\n\n표 제목\n:::\n\n표 @tbl-first, @tbl-second 참조.\n\n표 제목의 위치는 문서 yml에 지정\n\n---\ntbl-cap-location: top    # bottom, margin\n---\n\n옵션들을 코드 청크에 적용\n\n#| label: tbl-cars\n#| tbl-cap: \"차량 배기량\"\n#| tbl-colwidths: [60,40]\n\nkable(head(cars))\n#| label: tbl-sample\n#| tbl-cap: \"서브 표 샘플\"\n#| tbl-subcap: \n#|   - \"BOD\"\n#|   - \"CO2흡수량\"\n#| layout-ncol: 2\n\nlibrary(knitr)\nkable(head(BOD))\nkable(head(CO2))\n\n코드 청크로 생성된 표에 스타일을 적용하지 않으려면 plain 클래스 사용\n\n#| classes: plain",
     "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Bash 설정"
+      "종합장",
+      "Quarto",
+      "Markdown",
+      "Quarto 표"
     ]
   },
   {
-    "objectID": "notes/system_config/config_bash.html#사용자-설정-예시",
-    "href": "notes/system_config/config_bash.html#사용자-설정-예시",
-    "title": "Bash 설정",
-    "section": "사용자 설정 예시",
-    "text": "사용자 설정 예시\nbash 배포판에서 관리하는 설정 들을 유지하기 위해 .bashrc 맨 아래 줄에서 사용자 설정을 불러 들임\n    # file: ~/.bashrc 맨 아래 줄에 추가\n\n    [ -f ~/.config/bash/bashrc ] && . ~/.config/bash/bashrc\n\nbashrc\n    # file: ~/.config/bash/bashrc\n    #       $XDG_CONFIG_HOME/bash/bashrc\n    # set history file\n    if [ -z \"${XDG_STATE_HOME:-}\" ]; then\n    export XDG_STATE_HOME=\"$HOME/.local/state\"\n    fi\n    mkdir -p \"$XDG_STATE_HOME/bash\"\n    export HISTFILE=\"$XDG_STATE_HOME/bash/history\"\n    # set history options\n    shopt -s histappend\n    shopt -s cmdhist\n    shopt -s histverify\n    HISTCONTROL=ignoreboth:erasedups\n    HISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'\n    HISTTIMEFORMAT='%F %T  '\n    PROMPT_COMMAND='history -a'\n\n    # set bash options\n    shopt -s autocd\n    shopt -s cdspell \n    shopt -s dirspell\n    shopt -s nocaseglob\n\n    # set completion key bindings\n    if [ -f \"$XDG_CONFIG_HOME/bash/inputrc\" ]; then\n    bind -f \"$XDG_CONFIG_HOME/bash/inputrc\"\n    fi\n\n    # set aliases\n    alias grep='grep --color=auto'\n\n    # set manpager and define help function for --help\n    if command -v bat &gt;/dev/null 2&gt;&1; then\n    export MANPAGER=\"sh -c 'col -bx | bat -plman'\"\n    export MANROFFOPT=\"-c\"\n    help() {\n        \"$@\" --help 2&gt;&1 | bat -plhelp \n    }\n    fi\n\n    # setup shell integration for command line utilities\n    [ command -v fzf &gt;/dev/null 2&gt;&1 ] || eval \"$(fzf --bash)\"\n    [ command -v zoxide &gt;/dev/null 2&gt;&1 ] || eval \"$(zoxide init bash)\"\n\n\ninputrc\n    # file: ~/.config/bash/inputrc\n    #       $XDG_CONFIG_HOME/bash/inputrc\n    # set completions\n    set completion-ignore-case on\n    set completion-map-case on\n    set show-all-if-ambiguous on\n    set menu-complete-display-prefix on\n    set mark-directories on\n    \"\\t\": menu-complete",
+    "objectID": "notes/Quarto/Markdown/table.html#list-table",
+    "href": "notes/Quarto/Markdown/table.html#list-table",
+    "title": "Quarto 표",
+    "section": "list table",
+    "text": "list table\n\n형식\n::: {#tbl-ref .list-table header-rows=0 aligns=\"l, r\" tbl-colwidth=\"[75,25]\"}\nTable Caption\n\n- - header 1\n  - header 2\n\n- - row 1 col 1\n  - row 1 col 2\n\n- - row 2 col 1\n  - row 2 col 2\n\n:::\n\n\n문법\n\n여러 문단이나 코드 블록, 리스트 등 복잡한 콘텐츠 표현에 적합\n\n::: {.list-table}\n- - 함수명\n  - 설명\n\n- - `sum()`\n  - 더하기:\n\n    ```r\n    sum(1:10)\n    ```\n\n- - `length()`\n  - 요소의 수 계산:\n\n    - list에 적용 가능\n    - string에 적용 가능\n:::\n\n첫번째 줄이 표의 머리글로 쓰임(헤더 없는 표는 header-rows=0 적용)\n컬럼 정렬은 alligns=\"d, l, r, c\" 사용\n컬럼 폭은 tbl-colwidth=\"[pct1, pct2]\" 사용\n표 제목은 div 다음 첫 문단, 상호 참조는 #tbl- 사용\n서브 표는 쎌 속성(Cell Attribute) rowspan, colspan으로 정의\n\n::: {.list-table}\n- - []{colspan=2} 품목\n  - 가격\n\n- - []{rowspan=2} 필기구\n  - 볼펜\n  - 1,800\n\n- - 네임펜\n  - 800\n\n- - []{rowspan=2} 바인더\n  - 클리어파일\n  - 4,000\n\n- - 파일케이스\n  - 5,000\n:::",
     "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Bash 설정"
+      "종합장",
+      "Quarto",
+      "Markdown",
+      "Quarto 표"
     ]
   },
   {
-    "objectID": "notes/system_config/config_bash.html#추천-유틸리티",
-    "href": "notes/system_config/config_bash.html#추천-유틸리티",
-    "title": "Bash 설정",
-    "section": "추천 유틸리티",
-    "text": "추천 유틸리티\n\nfzf\na general-purpose command-line fuzzy finder and an interactive terminal toolkit\n\n\nzoxide\na smarter cd command, inspired by z and autojump\n\n\nbat\na cat(1) clone with syntax highlighting and Git integration",
+    "objectID": "notes/Quarto/Markdown/table.html#grid-table",
+    "href": "notes/Quarto/Markdown/table.html#grid-table",
+    "title": "Quarto 표",
+    "section": "Grid table",
+    "text": "Grid table\n\n형식\n+------------+------------+--------------------+\n| header1    | header2    | header3            |\n+:===========+:==========:+====================+\n| row1, col1 | row1, col2 | - row1, col3 item1 |\n|            |            | - row1, col3 item2 |\n+------------+------------+--------------------+\n| row1, col1 | row1, col2 | - row1, col3 item1 |\n|            |            | - row1, col3 item2 |\n+------------+------------+--------------------+\n\n: Table Caption\n\n\n문법\n\n헤더를 구분하는 라인 +===+===+을 생략하면 헤어 없는 표 생성\n쎌의 내용은 임의의 블록 요소(여러 문단, 코드 블록, 리스트 등)를 포함\n컬럼표시는 반드시 정렬되어야 함\n정렬은 일반 마크다운처럼 :로 표시\n표 제목은 표 아래에 :다음 표시",
     "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Bash 설정"
+      "종합장",
+      "Quarto",
+      "Markdown",
+      "Quarto 표"
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "How to …",
+    "objectID": "notes/Quarto/Markdown/table.html#html",
+    "href": "notes/Quarto/Markdown/table.html#html",
+    "title": "Quarto 표",
+    "section": "html",
+    "text": "html\n\nhtml EawBlock{=html}을 처리할 수 있음\n문서의 yml, div 속성, 코드 청크에 html-table-processing: nome 설정하면 html 테이블을 처리하지 않음\n\n---\nformat:\n  html:\n    html-table-processing: none\n---\n\n::: {.cell}\n\n:::\n::: {html-table-processing=\"none\"}\n\n:::",
+    "crumbs": [
+      "종합장",
+      "Quarto",
+      "Markdown",
+      "Quarto 표"
+    ]
+  },
+  {
+    "objectID": "notes/Quarto/intro.html",
+    "href": "notes/Quarto/intro.html",
+    "title": "Quarto 개요",
     "section": "",
-    "text": "이런 저런 주제들의 요약\n\n\n\n\n\n\n   \n    \n    \n      정렬\n      기본\n      \n        날짜 - 오름차순\n      \n      \n        날짜 - 내림차순\n      \n      \n        제목\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n날짜\n\n\n\n제목\n\n\n\n요약\n\n\n\n\n\n\n\n\n26.12.05\n\n\nBash 설정\n\n\n\n\n\n\n\n\n\n26.12.05\n\n\nSurface Go 1세대 활용\n\n\n\n\n\n\n\n\n\n일치 없음"
+    "text": "an open-source scientific and technical publishing system\nJupyter 노트북, 기타 편집기에서 마크다운 Markdown 텍스트로 작성한 문서를 재현가능한 프리젠테이션, 대시보드, 웹사이트, 블로그, 책으로 변환하는 프로그램\nPandoc Markdown을 사용하면 방정식, 인용 및 교차 참조, 그림 패널 콜아웃 등을 적용할 수 있음",
+    "crumbs": [
+      "종합장",
+      "Quarto",
+      "Quarto 개요"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html",
+    "href": "notes/system_config/SurfaceGo.html",
+    "title": "Surface Go 1세대 활용",
+    "section": "",
+    "text": "2018년 7월 출시된 고물기기 Cutefish Linux로 활용해 보기\nSurface Go(1세대) 사양 및 기능",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#cutefish",
+    "href": "notes/system_config/SurfaceGo.html#cutefish",
+    "title": "Surface Go 1세대 활용",
+    "section": "Cutefish",
+    "text": "Cutefish\n한동안 개발 중단 되었다가 2026년 다시 시작된 Cutefish Linux를 2018년 출시된 “Surface Go (1세대)”에 설치해 사용해 본다.\nCutefish: Linux distribution designed with Mac users in mind\n\nCutefish 설치 iso 파일 다운로드\nBoot USB 생성(Ventoy, Rufus 사용)\n전원과 볼륨 업 눌러서 Surface Go 설정 진입\nSecure Boot 해제, 부트 디바이스 순서 조정\nCutefish Boot USB로 부팅 및 설치",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#한글-입력기",
+    "href": "notes/system_config/SurfaceGo.html#한글-입력기",
+    "title": "Surface Go 1세대 활용",
+    "section": "한글 입력기",
+    "text": "한글 입력기\n설치 과정에서 한글을 선택해도 입력기는 설치되지 않음\n\n한글 입력기 설치\n\n    sudo update\n    sudo apt install fcitx5-hangeul\n\n한글 입력기 설정\n\nFcitx 5 설정 앱 실행 후 입력기 한글 추가(키보드-한국어 아님)",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#기본-설치",
+    "href": "notes/system_config/SurfaceGo.html#기본-설치",
+    "title": "Surface Go 1세대 활용",
+    "section": "1. 기본 설치",
+    "text": "1. 기본 설치\n    # 저장소 업데이트\n    sudo apt update\n    # 기본설치 vi 제거\n    sudo apt remove vim-tiny\n    # vim 및 기타 유틸리티 설치\n    sudo apt install vim-nox fzf zoxide ripgrep bat wl-clipboard\n    # batcat으로 설치되었는지 확인(출력 없으면 bat으로 설치)\n    command -v batcat\n    # 출력결과(/usr/bin/batcat) bat으로 링크\n    mkdir -p ~/.local/bin\n    ln -s \"$(command -v batcat)\" ~/.local/bin/bat",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#bash-설정",
+    "href": "notes/system_config/SurfaceGo.html#bash-설정",
+    "title": "Surface Go 1세대 활용",
+    "section": "2. bash 설정",
+    "text": "2. bash 설정\n\n$XDG_CONFIG_HOME/bash/bashrc\n\n    # set history file\n    if [ -z \"${XDG_STATE_HOME:-}\" ]; then\n    export XDG_STATE_HOME=\"$HOME/.local/state\"\n    fi\n    mkdir -p \"$XDG_STATE_HOME/bash\"\n    export HISTFILE=\"$XDG_STATE_HOME/bash/history\"\n    # set history options\n    shopt -s histappend\n    shopt -s cmdhist\n    shopt -s histverify\n    HISTCONTROL=ignoreboth:erasedups\n    HISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'\n    HISTTIMEFORMAT='%F %T  '\n    PROMPT_COMMAND='history -a'\n\n    # set bash options\n    shopt -s autocd\n    shopt -s cdspell \n    shopt -s dirspell\n    shopt -s nocaseglob\n\n    # set completion key bindings\n    if [ -f \"$XDG_CONFIG_HOME/bash/inputrc\" ]; then\n    bind -f \"$XDG_CONFIG_HOME/bash/inputrc\"\n    fi\n\n    # set aliases\n    alias grep='grep --color=auto'\n\n    # set manpager and define help function for --help\n    if command -v bat &gt;/dev/null 2&gt;&1; then\n    export MANPAGER=\"sh -c 'col -bx | bat -plman'\"\n    export MANROFFOPT=\"-c\"\n    help() {\n        \"$@\" --help 2&gt;&1 | bat -plhelp \n    }\n    fi\n\n    # setup shell integration for command line utilities\n    [ command -v fzf &gt;/dev/null 2&gt;&1 ] || eval \"$(fzf --bash)\"\n    [ command -v zoxide &gt;/dev/null 2&gt;&1 ] || eval \"$(zoxide init bash)\"\n\n$XDG_CONFIG_HOME/bash/inputrc\n\n    # set completions\n    set completion-ignore-case on\n    set completion-map-case on\n    set show-all-if-ambiguous on\n    set menu-complete-display-prefix on\n    set mark-directories on\n    \"\\t\": menu-complete",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#vim-설정",
+    "href": "notes/system_config/SurfaceGo.html#vim-설정",
+    "title": "Surface Go 1세대 활용",
+    "section": "3. vim 설정",
+    "text": "3. vim 설정\n\nvim-tiny 삭제 후 vim-nox 설치 (시스템 클립보드 미지원)\nxdg 설치 미지원 버전은 xdg.vim을 vim 설정 폴더에 저장\nWayland 환경: wl-clipboard 패키지 설치하여 사용\n$XDG_CONFIG_HOME/vim/vimrc\n\n    \" apply default configurations\n    source $VIMRUNTIME/vimrc_example.vim\n    \" and xdg base directory specification\n    source $XDG_CONFIG_HOME/vim/xdg.vim\n\n    \" ----- set options\n    set number\n    set laststatus=2\n\n    \" ----- set plugins using vim-plug\n    call plug#begin()\n\n    Plug 'itchyny/lightline.vim'\n\n    Plug 'junegunn/fzf', { 'do': { -&gt; fzf#install() } }\n    Plug 'junegunn/fzf.vim'\n\n    call plug#end()\n\n    \" ----- set key bindings\n    let mapleader = \" \"\n\n    \" for netrw\n    nnoremap &lt;leader&gt;cd :Ex&lt;CR&gt;\n\n    \" for fzf.vim\n    nnoremap &lt;leader&gt;ft :Files&lt;CR&gt;\n    nnoremap &lt;leader&gt;fr :History&lt;CR&gt;\n    nnoremap &lt;leader&gt;fb :Buffers&lt;CR&gt;\n    nnoremap &lt;leader&gt;fw :Windows&lt;CR&gt;\n    nnoremap &lt;leader&gt;fm :Marks&lt;CR&gt;\n    \" for Ripgrep\n    nnoremap &lt;leader&gt;rg :Rg&lt;Space&gt;\n\n    \" for wl-copy, wl-paste\n    xnoremap &lt;leader&gt;y y:call system('wl-copy', @\")&lt;CR&gt;\n    nnoremap &lt;leader&gt;Y :.w !wl-copy&lt;CR&gt;&lt;CR&gt;\n    nnoremap &lt;leader&gt;p :read !wl-paste --no-newline&lt;CR&gt;",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#r-개발환경",
+    "href": "notes/system_config/SurfaceGo.html#r-개발환경",
+    "title": "Surface Go 1세대 활용",
+    "section": "4. R 개발환경",
+    "text": "4. R 개발환경\n\nR 및 기본 개발 도구\n    sudo update\n    sudo apt install -y r-base r-base-dev build-essential\n\n\n패키지 관리 도구\n\ngit, curl, wget 은 배포판에 포함되어 있을 수도 있음\n아래 나열된 라이브러리 외에도 필요한 추가 라이브러리 있을 수 있음\n다른 라이브러리들은 R에서 패키지 설치 전에 확인 후 설치(pak 사용)\n\n    sudo apt update\n    sudo apt install gfortran cmake xml2 ragg pandoc \\\n    libcurl4-openssl-dev libssl-dev libxlm2-dev \\\n    libfontconfig1-dev libfreetype6-dev libpng-dev \\\n    libtiff5-dev libjpeg-dev libicu-dev \\\n    libpq-dev libsqlite3-dev libmariadb-dev \\\n    libsaas-dev libgit2-dev\n\n\nR 패키지\n\nPackage pak\n\n리눅스 용 R은 패키지를 소스에서 컴파일하여 설치하는 방식을 사용함\n관련 시스템 라이브러리와 의존성 패키지들이 모두 설치되어 있어야 에러나지 않음\n도움을 줄 수 있는 패키지 pak을 가장 먼저 설치\n\n    # 터미널: R 시작\n    R\n    # R 종료\n    &gt; q()\n    # R 콘솔: package \"pak\" 설치\n    &gt; install.packages(\"pak\")\n    # 에러가 나는지 잘 보고, 필요하면 시스템 라이브러를 추가 설치\n    # 설치 완료 후 pak 패키지가 필요한 나머지 패키지들 추가 설치\n    &gt; pak::pak_install_eatra()\n\n이후 R 콘솔에서 패키지 설치 전 system dependencies를 확인 후 설치\n\n    &gt; pak::pkg_sysreqs(\"package_name\")\n\n\nRCpp, languageserver, jgt, tidyverse\n\nR 콘솔에서 pak::pkg_sysreqs(\"Rcpp\") 처럼 확인 후 필요한 라이브러리가 있으면 먼저 시스템에서 설치한 후 해당 패키지 설치\n위 패키지 들을 설치하면 이후 다른 패키지들은 크게 시스템 의존성 문제가 발생하지 않을 것\n\n\n\n\nQuarto\nQuarto &gt; Get Started에서 다운로드 및 설치\n    sudo update\n    sudo apt install ./quarto-1.11.9-linux-amd64.deb\n\n\nVSCode\nVisual Studio Code에서 다운로드 및 설치\n    sudo update\n    sudo apt install ./code_1.149.0-17967719_amd64.deb\n\n\nRStudio\nIntroduction &gt; Download RStudio에서 다운로드 및 설치\n    sudo update\n    sudo apt install ./rstudio-2026.11.1-204-amd64",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#gui-프로그램",
+    "href": "notes/system_config/SurfaceGo.html#gui-프로그램",
+    "title": "Surface Go 1세대 활용",
+    "section": "5. GUI 프로그램",
+    "text": "5. GUI 프로그램\n\nObsidian\n\n로컬 기기에 비공개로 노트 저장 (Sync는 유료 서비스 이용)\n노트간 연결로 본인만의 지식정보시스템 구축(KMS, 2nd brain)\nGit community plugin 사용하면 무료로 노트 연동할 수 있음\n\nSharpen your thinking: The free and flexible app for your private thoughts\n\n\nSimplenote\n\nWindows, macOS, Linux, Android, iOS를 지원하는 노트 앱\n노트 Sync 지원으로 여러 기기에서 작성한 노트가 연동됨\n마크다운(MarkDown) 지원\n\nThe simplest way to keep notes\n\n\nLocalsend\n\nWindows, macOS, Linux, Android, iOS를 지원하는 파일 송/수신 유틸리티\n로컬 네트워크안에서 종단 간 암호화로 사용자와 수신자만 파일에 접근할 수 있음\n\nShare files without the cloud\n\n\nArtCraft 시리즈\n\n오픈소스로 제공하는 수많은 툴(계속 늘어나고 있음)\n\nCrafting Apps\n가벼운 메일 클라이언트로 MailCraft, 그 외 필요한 오피스 계열 및 Adobe 계열 Crafts 설치\n\nMailCraft, PdfCraft\nGridCraft, WordCraft, DeckCraft\nVectorCradt, DesignCraft",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#설치-후기",
+    "href": "notes/system_config/SurfaceGo.html#설치-후기",
+    "title": "Surface Go 1세대 활용",
+    "section": "설치 후기",
+    "text": "설치 후기\n\n정보\n\nOS: Debian GNU/Linux 13 (trixie) x86_64\nHost: Surface Go (1)\nKernel: Linux 6.12.118+deb13-amd64\nShell: bash 5.2.37\nDE: Cutefish\nWM: cutefish-compositor (Wayland)\n\n\n\n후기\n\n거의 고물 수준 기기가 빠릿하게 잘 돌아가고 있음 (휴대성 매우 만족)\n현재 Surface Pen은 미지원 (Ubuntu 등 다른 배포판에서는 작동함)",
+    "crumbs": [
+      "종합장",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
   },
   {
     "objectID": "drafts/수학자는_끝인가.html",
@@ -69,111 +199,71 @@
     "text": "각주\n\n\nhttps://www.chosun.com/economy/science/2026/11/21/EIBR47HSIBBSDBGW73KPAKA554/↩︎\n어떤 이들은 같은 코드를 사용해 다른 AI로 재현 가능하다고 주장할 지도 모르겠다. 하지만 이 코드라는 것 자체도 AI가 만들었다고 보면 과도한 비약일까? 인간이 과연 수학의 증명 과정을 단계별로 잘 구조화해 1,740만 줄의 코드를 작성하고, 오류를 검증하는 것이 가능할까하는 생각도 든다. 물론 여러 개발자들이 협업해 모듈별로 나누어 개발하는 프로그램의 소스 코드의 분량도 상상을 초월하는 경우도 많기는 하다. 우리는 그런 프로그램의 수많은 개정(업데이트)을 일상에서 자주 경험하고 있다. 그렇다면 AI가 장황하게 풀이한 증명도 오류가 있으면 다음 버전으로 대치하면 될까?↩︎"
   },
   {
-    "objectID": "notes/system_config/SurfaceGo.html",
-    "href": "notes/system_config/SurfaceGo.html",
-    "title": "Surface Go 1세대 활용",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "How to …",
     "section": "",
-    "text": "2018년 7월 출시된 고물기기 Cutefish Linux로 활용해 보기\nSurface Go(1세대) 사양 및 기능",
+    "text": "이런 저런 주제들의 요약\n\n\n\n\n\n\n   \n    \n    \n      정렬\n      기본\n      \n        날짜 - 오름차순\n      \n      \n        날짜 - 내림차순\n      \n      \n        제목\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n날짜\n\n\n\n제목\n\n\n\n요약\n\n\n\n\n\n\n\n\n26.12.05\n\n\nBash 설정\n\n\n\n\n\n\n\n\n\n26.12.05\n\n\nQuarto 표\n\n\n\n\n\n\n\n\n\n26.12.05\n\n\nSurface Go 1세대 활용\n\n\n\n\n\n\n\n\n\n26.12.05\n\n\n마크다운 기초\n\n\n\n\n\n\n\n\n\n일치 없음"
+  },
+  {
+    "objectID": "notes/system_config/config_bash.html",
+    "href": "notes/system_config/config_bash.html",
+    "title": "Bash 설정",
+    "section": "",
+    "text": "bash 설정 파일에 대해 요약하고 사용자 설정 예시",
     "crumbs": [
-      "자유 노트",
+      "종합장",
       "시스템 설정",
-      "Surface Go 1세대 활용"
+      "Bash 설정"
     ]
   },
   {
-    "objectID": "notes/system_config/SurfaceGo.html#cutefish",
-    "href": "notes/system_config/SurfaceGo.html#cutefish",
-    "title": "Surface Go 1세대 활용",
-    "section": "Cutefish",
-    "text": "Cutefish\n한동안 개발 중단 되었다가 2026년 다시 시작된 Cutefish Linux를 2018년 출시된 “Surface Go (1세대)”에 설치해 사용해 본다.\nCutefish: Linux distribution designed with Mac users in mind\n\nCutefish 설치 iso 파일 다운로드\nBoot USB 생성(Ventoy, Rufus 사용)\n전원과 볼륨 업 눌러서 Surface Go 설정 진입\nSecure Boot 해제, 부트 디바이스 순서 조정\nCutefish Boot USB로 부팅 및 설치",
+    "objectID": "notes/system_config/config_bash.html#설정-파일",
+    "href": "notes/system_config/config_bash.html#설정-파일",
+    "title": "Bash 설정",
+    "section": "설정 파일",
+    "text": "설정 파일\nprofile, bash_profile, bashrc.bashrc, bashrc, bash_login, bash_logout 이 사용됨\n\n시스템 설정\n시스템 수준의 설정 파일들은 /etc 폴더에 있음\n\n/etc/profile\n/etc/profile.d/*.sh\n/etc/bashrc.bashrc, /etc/bashrc\n\n\n\n사용자 설정\n사용자 수준의 설정 파일들은 사용자 홈 ~ 디렉토리에 있음\n\n로그인 셸인 경우: .bash_profile, .bash_login, .profile\n대화형 셸인 경우: .bashrc\n로그인 셸 종료시: .bash_logout\n\n\n\n적용 순서\n\n로그인 셸:\n\n시스템 수준의 설정 /etc/profile, /etc/profile.d/*.sh\n사용자 수준의 설정1 ~/.bash_profile, ~/.bash_login, ~/.profile\n로그아웃 시 ~/.bash_logout 후 /etc/bash_logout\n\n\n1 세 개의 파일 중 나열된 순서대로 하나만 적용\n대화형 셸:\n\n시스템 수준의 설정 /etc/bashrc\n사용자 수준의 설정2 ~/.bashrc\n\n\n2 보통 로그인 셸 설정 파일에서 읽고 실행되도록 설정(대화형 셸 용이지만 로그인 셸에서도 적용)",
     "crumbs": [
-      "자유 노트",
+      "종합장",
       "시스템 설정",
-      "Surface Go 1세대 활용"
+      "Bash 설정"
     ]
   },
   {
-    "objectID": "notes/system_config/SurfaceGo.html#한글-입력기",
-    "href": "notes/system_config/SurfaceGo.html#한글-입력기",
-    "title": "Surface Go 1세대 활용",
-    "section": "한글 입력기",
-    "text": "한글 입력기\n설치 과정에서 한글을 선택해도 입력기는 설치되지 않음\n\n한글 입력기 설치\n\n    sudo update\n    sudo apt install fcitx5-hangeul\n\n한글 입력기 설정\n\nFcitx 5 설정 앱 실행 후 입력기 한글 추가(키보드-한국어 아님)",
+    "objectID": "notes/system_config/config_bash.html#사용자-설정-예시",
+    "href": "notes/system_config/config_bash.html#사용자-설정-예시",
+    "title": "Bash 설정",
+    "section": "사용자 설정 예시",
+    "text": "사용자 설정 예시\nbash 배포판에서 관리하는 설정 들을 유지하기 위해 .bashrc 맨 아래 줄에서 사용자 설정을 불러 들임\n    # file: ~/.bashrc 맨 아래 줄에 추가\n\n    [ -f ~/.config/bash/bashrc ] && . ~/.config/bash/bashrc\n\nbashrc\n    # file: ~/.config/bash/bashrc\n    #       $XDG_CONFIG_HOME/bash/bashrc\n    # set history file\n    if [ -z \"${XDG_STATE_HOME:-}\" ]; then\n    export XDG_STATE_HOME=\"$HOME/.local/state\"\n    fi\n    mkdir -p \"$XDG_STATE_HOME/bash\"\n    export HISTFILE=\"$XDG_STATE_HOME/bash/history\"\n    # set history options\n    shopt -s histappend\n    shopt -s cmdhist\n    shopt -s histverify\n    HISTCONTROL=ignoreboth:erasedups\n    HISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'\n    HISTTIMEFORMAT='%F %T  '\n    PROMPT_COMMAND='history -a'\n\n    # set bash options\n    shopt -s autocd\n    shopt -s cdspell \n    shopt -s dirspell\n    shopt -s nocaseglob\n\n    # set completion key bindings\n    if [ -f \"$XDG_CONFIG_HOME/bash/inputrc\" ]; then\n    bind -f \"$XDG_CONFIG_HOME/bash/inputrc\"\n    fi\n\n    # set aliases\n    alias grep='grep --color=auto'\n\n    # set manpager and define help function for --help\n    if command -v bat &gt;/dev/null 2&gt;&1; then\n    export MANPAGER=\"sh -c 'col -bx | bat -plman'\"\n    export MANROFFOPT=\"-c\"\n    help() {\n        \"$@\" --help 2&gt;&1 | bat -plhelp \n    }\n    fi\n\n    # setup shell integration for command line utilities\n    [ command -v fzf &gt;/dev/null 2&gt;&1 ] || eval \"$(fzf --bash)\"\n    [ command -v zoxide &gt;/dev/null 2&gt;&1 ] || eval \"$(zoxide init bash)\"\n\n\ninputrc\n    # file: ~/.config/bash/inputrc\n    #       $XDG_CONFIG_HOME/bash/inputrc\n    # set completions\n    set completion-ignore-case on\n    set completion-map-case on\n    set show-all-if-ambiguous on\n    set menu-complete-display-prefix on\n    set mark-directories on\n    \"\\t\": menu-complete",
     "crumbs": [
-      "자유 노트",
+      "종합장",
       "시스템 설정",
-      "Surface Go 1세대 활용"
+      "Bash 설정"
     ]
   },
   {
-    "objectID": "notes/system_config/SurfaceGo.html#기본-설치",
-    "href": "notes/system_config/SurfaceGo.html#기본-설치",
-    "title": "Surface Go 1세대 활용",
-    "section": "1. 기본 설치",
-    "text": "1. 기본 설치\n    # 저장소 업데이트\n    sudo apt update\n    # 기본설치 vi 제거\n    sudo apt remove vim-tiny\n    # vim 및 기타 유틸리티 설치\n    sudo apt install vim-nox fzf zoxide ripgrep bat wl-clipboard\n    # batcat으로 설치되었는지 확인(출력 없으면 bat으로 설치)\n    command -v batcat\n    # 출력결과(/usr/bin/batcat) bat으로 링크\n    mkdir -p ~/.local/bin\n    ln -s \"$(command -v batcat)\" ~/.local/bin/bat",
+    "objectID": "notes/system_config/config_bash.html#추천-유틸리티",
+    "href": "notes/system_config/config_bash.html#추천-유틸리티",
+    "title": "Bash 설정",
+    "section": "추천 유틸리티",
+    "text": "추천 유틸리티\n\nfzf\na general-purpose command-line fuzzy finder and an interactive terminal toolkit\n\n\nzoxide\na smarter cd command, inspired by z and autojump\n\n\nbat\na cat(1) clone with syntax highlighting and Git integration",
     "crumbs": [
-      "자유 노트",
+      "종합장",
       "시스템 설정",
-      "Surface Go 1세대 활용"
+      "Bash 설정"
     ]
   },
   {
-    "objectID": "notes/system_config/SurfaceGo.html#bash-설정",
-    "href": "notes/system_config/SurfaceGo.html#bash-설정",
-    "title": "Surface Go 1세대 활용",
-    "section": "2. bash 설정",
-    "text": "2. bash 설정\n\n$XDG_CONFIG_HOME/bash/bashrc\n\n    # set history file\n    if [ -z \"${XDG_STATE_HOME:-}\" ]; then\n    export XDG_STATE_HOME=\"$HOME/.local/state\"\n    fi\n    mkdir -p \"$XDG_STATE_HOME/bash\"\n    export HISTFILE=\"$XDG_STATE_HOME/bash/history\"\n    # set history options\n    shopt -s histappend\n    shopt -s cmdhist\n    shopt -s histverify\n    HISTCONTROL=ignoreboth:erasedups\n    HISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'\n    HISTTIMEFORMAT='%F %T  '\n    PROMPT_COMMAND='history -a'\n\n    # set bash options\n    shopt -s autocd\n    shopt -s cdspell \n    shopt -s dirspell\n    shopt -s nocaseglob\n\n    # set completion key bindings\n    if [ -f \"$XDG_CONFIG_HOME/bash/inputrc\" ]; then\n    bind -f \"$XDG_CONFIG_HOME/bash/inputrc\"\n    fi\n\n    # set aliases\n    alias grep='grep --color=auto'\n\n    # set manpager and define help function for --help\n    if command -v bat &gt;/dev/null 2&gt;&1; then\n    export MANPAGER=\"sh -c 'col -bx | bat -plman'\"\n    export MANROFFOPT=\"-c\"\n    help() {\n        \"$@\" --help 2&gt;&1 | bat -plhelp \n    }\n    fi\n\n    # setup shell integration for command line utilities\n    [ command -v fzf &gt;/dev/null 2&gt;&1 ] || eval \"$(fzf --bash)\"\n    [ command -v zoxide &gt;/dev/null 2&gt;&1 ] || eval \"$(zoxide init bash)\"\n\n$XDG_CONFIG_HOME/bash/inputrc\n\n    # set completions\n    set completion-ignore-case on\n    set completion-map-case on\n    set show-all-if-ambiguous on\n    set menu-complete-display-prefix on\n    set mark-directories on\n    \"\\t\": menu-complete",
+    "objectID": "notes/Quarto/Markdown/markdown.html",
+    "href": "notes/Quarto/Markdown/markdown.html",
+    "title": "마크다운 기초",
+    "section": "",
+    "text": "Quarto는 John Gruber가 고안한 마크다운에서 확장된 Pandoc Markdown에 기초함",
     "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Surface Go 1세대 활용"
-    ]
-  },
-  {
-    "objectID": "notes/system_config/SurfaceGo.html#vim-설정",
-    "href": "notes/system_config/SurfaceGo.html#vim-설정",
-    "title": "Surface Go 1세대 활용",
-    "section": "3. vim 설정",
-    "text": "3. vim 설정\n\nvim-tiny 삭제 후 vim-nox 설치 (시스템 클립보드 미지원)\nxdg 설치 미지원 버전은 xdg.vim을 vim 설정 폴더에 저장\nWayland 환경: wl-clipboard 패키지 설치하여 사용\n$XDG_CONFIG_HOME/vim/vimrc\n\n    \" apply default configurations\n    source $VIMRUNTIME/vimrc_example.vim\n    \" and xdg base directory specification\n    source $XDG_CONFIG_HOME/vim/xdg.vim\n\n    \" ----- set options\n    set number\n    set laststatus=2\n\n    \" ----- set plugins using vim-plug\n    call plug#begin()\n\n    Plug 'itchyny/lightline.vim'\n\n    Plug 'junegunn/fzf', { 'do': { -&gt; fzf#install() } }\n    Plug 'junegunn/fzf.vim'\n\n    call plug#end()\n\n    \" ----- set key bindings\n    let mapleader = \" \"\n\n    \" for netrw\n    nnoremap &lt;leader&gt;cd :Ex&lt;CR&gt;\n\n    \" for fzf.vim\n    nnoremap &lt;leader&gt;ft :Files&lt;CR&gt;\n    nnoremap &lt;leader&gt;fr :History&lt;CR&gt;\n    nnoremap &lt;leader&gt;fb :Buffers&lt;CR&gt;\n    nnoremap &lt;leader&gt;fw :Windows&lt;CR&gt;\n    nnoremap &lt;leader&gt;fm :Marks&lt;CR&gt;\n    \" for Ripgrep\n    nnoremap &lt;leader&gt;rg :Rg&lt;Space&gt;\n\n    \" for wl-copy, wl-paste\n    xnoremap &lt;leader&gt;y y:call system('wl-copy', @\")&lt;CR&gt;\n    nnoremap &lt;leader&gt;Y :.w !wl-copy&lt;CR&gt;&lt;CR&gt;\n    nnoremap &lt;leader&gt;p :read !wl-paste --no-newline&lt;CR&gt;",
-    "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Surface Go 1세대 활용"
-    ]
-  },
-  {
-    "objectID": "notes/system_config/SurfaceGo.html#r-개발환경",
-    "href": "notes/system_config/SurfaceGo.html#r-개발환경",
-    "title": "Surface Go 1세대 활용",
-    "section": "4. R 개발환경",
-    "text": "4. R 개발환경\n\nR 및 기본 개발 도구\n    sudo update\n    sudo apt install -y r-base r-base-dev build-essential\n\n\n패키지 관리 도구\n\ngit, curl, wget 은 배포판에 포함되어 있을 수도 있음\n아래 나열된 라이브러리 외에도 필요한 추가 라이브러리 있을 수 있음\n다른 라이브러리들은 R에서 패키지 설치 전에 확인 후 설치(pak 사용)\n\n    sudo apt update\n    sudo apt install gfortran cmake xml2 ragg pandoc \\\n    libcurl4-openssl-dev libssl-dev libxlm2-dev \\\n    libfontconfig1-dev libfreetype6-dev libpng-dev \\\n    libtiff5-dev libjpeg-dev libicu-dev \\\n    libpq-dev libsqlite3-dev libmariadb-dev \\\n    libsaas-dev libgit2-dev\n\n\nR 패키지\n\nPackage pak\n\n리눅스 용 R은 패키지를 소스에서 컴파일하여 설치하는 방식을 사용함\n관련 시스템 라이브러리와 의존성 패키지들이 모두 설치되어 있어야 에러나지 않음\n도움을 줄 수 있는 패키지 pak을 가장 먼저 설치\n\n    # 터미널: R 시작\n    R\n    # R 종료\n    &gt; q()\n    # R 콘솔: package \"pak\" 설치\n    &gt; install.packages(\"pak\")\n    # 에러가 나는지 잘 보고, 필요하면 시스템 라이브러를 추가 설치\n    # 설치 완료 후 pak 패키지가 필요한 나머지 패키지들 추가 설치\n    &gt; pak::pak_install_eatra()\n\n이후 R 콘솔에서 패키지 설치 전 system dependencies를 확인 후 설치\n\n    &gt; pak::pkg_sysreqs(\"package_name\")\n\n\nRCpp, languageserver, jgt, tidyverse\n\nR 콘솔에서 pak::pkg_sysreqs(\"Rcpp\") 처럼 확인 후 필요한 라이브러리가 있으면 먼저 시스템에서 설치한 후 해당 패키지 설치\n위 패키지 들을 설치하면 이후 다른 패키지들은 크게 시스템 의존성 문제가 발생하지 않을 것\n\n\n\n\nQuarto\nQuarto &gt; Get Started에서 다운로드 및 설치\n    sudo update\n    sudo apt install ./quarto-1.11.9-linux-amd64.deb\n\n\nVSCode\nVisual Studio Code에서 다운로드 및 설치\n    sudo update\n    sudo apt install ./code_1.149.0-17967719_amd64.deb\n\n\nRStudio\nIntroduction &gt; Download RStudio에서 다운로드 및 설치\n    sudo update\n    sudo apt install ./rstudio-2026.11.1-204-amd64",
-    "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Surface Go 1세대 활용"
-    ]
-  },
-  {
-    "objectID": "notes/system_config/SurfaceGo.html#gui-프로그램",
-    "href": "notes/system_config/SurfaceGo.html#gui-프로그램",
-    "title": "Surface Go 1세대 활용",
-    "section": "5. GUI 프로그램",
-    "text": "5. GUI 프로그램\n\nObsidian\n\n로컬 기기에 비공개로 노트 저장 (Sync는 유료 서비스 이용)\n노트간 연결로 본인만의 지식정보시스템 구축(KMS, 2nd brain)\nGit community plugin 사용하면 무료로 노트 연동할 수 있음\n\nSharpen your thinking: The free and flexible app for your private thoughts\n\n\nSimplenote\n\nWindows, macOS, Linux, Android, iOS를 지원하는 노트 앱\n노트 Sync 지원으로 여러 기기에서 작성한 노트가 연동됨\n마크다운(MarkDown) 지원\n\nThe simplest way to keep notes\n\n\nLocalsend\n\nWindows, macOS, Linux, Android, iOS를 지원하는 파일 송/수신 유틸리티\n로컬 네트워크안에서 종단 간 암호화로 사용자와 수신자만 파일에 접근할 수 있음\n\nShare files without the cloud\n\n\nArtCraft 시리즈\n\n오픈소스로 제공하는 수많은 툴(계속 늘어나고 있음)\n\nCrafting Apps\n가벼운 메일 클라이언트로 MailCraft, 그 외 필요한 오피스 계열 및 Adobe 계열 Crafts 설치\n\nMailCraft, PdfCraft\nGridCraft, WordCraft, DeckCraft\nVectorCradt, DesignCraft",
-    "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Surface Go 1세대 활용"
-    ]
-  },
-  {
-    "objectID": "notes/system_config/SurfaceGo.html#설치-후기",
-    "href": "notes/system_config/SurfaceGo.html#설치-후기",
-    "title": "Surface Go 1세대 활용",
-    "section": "설치 후기",
-    "text": "설치 후기\n\n정보\n\nOS: Debian GNU/Linux 13 (trixie) x86_64\nHost: Surface Go (1)\nKernel: Linux 6.12.118+deb13-amd64\nShell: bash 5.2.37\nDE: Cutefish\nWM: cutefish-compositor (Wayland)\n\n\n\n후기\n\n거의 고물 수준 기기가 빠릿하게 잘 돌아가고 있음 (휴대성 매우 만족)\n현재 Surface Pen은 미지원 (Ubuntu 등 다른 배포판에서는 작동함)",
-    "crumbs": [
-      "자유 노트",
-      "시스템 설정",
-      "Surface Go 1세대 활용"
+      "종합장",
+      "Quarto",
+      "Markdown",
+      "마크다운 기초"
     ]
   }
 ]
