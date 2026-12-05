@@ -1,0 +1,265 @@
+---
+title: Quarto 표
+date: 2026-12-05
+categories:
+    - table
+toc: true
+toc-expand: true
+reference-location: margin
+---
+
+markdown, list, grid, html table 및 사용자 설정 등
+
+## Markdown table
+
+### 형식
+
+```md
+| default  | left | center | right |
+|----------|:-----|:------:|------:|
+| contents | 5785 |   156  |  45.3 |
+
+: table cation {#tbl-refs tbl-colwidths="[55, 15, 15, 15]" .bootstrap .class}
+
+See @tbl-refs for details.
+```
+
+::: {.callout-tip}
+
+## 사용 가능한 bootstrap class
+
+"primary", "secondary", "success", "danger", "warning", "info", "light", "dark", "striped", "hover", "active", "bordered", "borderless", "sm", "responsive", "responsive-sm", "responsive-md", "responsive-lg", "responsive-xl", "responsive-xxl"
+
+:::
+
+### 문법
+
+-  맨 앞과 맨 뒤의 `|`은 생략 가능하며 정렬은 무관함
+-  셀은 문단이나 리스트 같은 블록 요소를 가질 수 없으며 여러 줄로 확장할 수 없음
+-  열 너비보다 넓은 행이 있는 경우 테이블은 전체 텍스트 너비를 차지하고 셀 내용은 래핑
+-  이때 상대 셀 너비는 테이블 헤더와 테이블 본문을 구분하는 줄의 대시 수에 따라 결정\
+    `---|-` 인 경우 첫번째 열은 3/4, 두번째 열은 1/4 차지
+-  컬럼 폭은 표 하부 캡션에 `tbl-colwidth="[pct1, pct2]"`로 지정하거나 문서 `yml`에서 설정
+
+```yml
+---
+tbl-colwidths: [75, 25]
+---
+```
+
+-  상호 참조하려면 표 하부 캡션에 `#tbl-`을 포함하고, 참조할 때는 `@tbl-` 사용\
+    코드 청크로 생성된 표를 상호참조 할 때는 `tbl-` 라벨을 포함
+
+```r
+#| label: tbl-refs
+#| tbl-cap: table to be referenced
+```
+
+-  서브 표는 `div`를 생성하여 구분
+
+```md
+::: {#tbl-panel layout-ncol=2}
+
+: First table {#tbl-first}
+
+col11 | col12 | col13
+----|---|---
+A | B | C
+D | E | F
+
+: Second table {#tbl-second}
+
+col21 | col22 | col23
+----|---|---
+11 | 15 | 20
+30 | 40 | 50
+
+Table Caption (Main)
+:::
+
+See @tbl-first, and @tbl-second for further information.
+```
+
+-  표 제목의 위치는 문서 `yml`에 지정
+
+```yml
+---
+tbl-cap-location: top    # bottom, margin
+---
+```
+
+-  옵션들을 코드 청크에 적용
+
+```r
+#| label: tbl-cars
+#| tbl-cap: "Cars"
+#| tbl-colwidths: [60,40]
+
+kable(head(cars))
+```
+
+```r
+#| label: tbl-example
+#| tbl-cap: "Example"
+#| tbl-subcap: 
+#|   - "Cars"
+#|   - "Pressure"
+#| layout-ncol: 2
+
+library(knitr)
+kable(head(cars))
+kable(head(pressure))
+```
+
+-  코드 청크로 생성된 표에 스타일을 적용하지 않으려면 `plain` 클래스 사용
+
+```r
+#| classes: plain
+```
+
+## list table
+
+### 형식
+
+```md
+::: {#tbl-ref .list-table header-rows=0 aligns="l, r" tbl-colwidth="[75,25]"}
+Table Caption
+
+- - header 1
+  - header 2
+
+- - row 1 col 1
+  - row 1 col 2
+
+- - row 2 col 1
+  - row 2 col 2
+
+:::
+```
+
+### 문법
+
+-  여러 문단이나 코드 블록, 리스트 등 복잡한 콘텐츠 표현에 적합
+
+```md
+::: {.list-table}
+- - Function
+  - Description
+
+- - `sum()`
+  - Add values:
+
+    ```python
+    sum([1, 2, 3])
+    ```
+
+- - `len()`
+  - Count items:
+
+    - Works on lists
+    - Works on strings
+:::
+```
+
+-  첫번째 줄이 표의 머리글로 쓰임(헤더 없는 표는 `header-rows=0` 적용) 
+-  컬럼 정렬은 `alligns="d, l, r, c"` 사용
+-  컬럼 폭은 `tbl-colwidth="[pct1, pct2]"` 사용
+-  표 제목은 `div` 다음 첫 문단, 상호 참조는 `#tbl-` 사용
+-  서브 표는 쎌 속성(Cell Attribute) `rowspan`, `colspan`으로 정의
+
+```md
+::: {.list-table}
+- - []{colspan=2} Item
+  - Price
+
+- - []{rowspan=2} Citrus
+  - Orange
+  - 0.90
+
+- - Lemon
+  - 0.80
+
+- - []{rowspan=2} Stone Fruit
+  - Peach
+  - 1.20
+
+- - Plum
+  - 1.00
+:::
+```
+
+## Grid table
+
+### 형식
+
+```md
++------------+------------+--------------------+
+| header1    | header2    | header3            |
++:===========+:==========:+====================+
+| row1, col1 | row1, col2 | - row1, col3 item1 |
+|            |            | - row1, col3 item2 |
++------------+------------+--------------------+
+| row1, col1 | row1, col2 | - row1, col3 item1 |
+|            |            | - row1, col3 item2 |
++------------+------------+--------------------+
+
+: Table Caption
+```
+
+### 문법
+
+-  헤더를 구분하는 라인 `+===+===+`을 생략하면 헤어 없는 표 생성
+-  쎌의 내용은 임의의 블록 요소(여러 문단, 코드 블록, 리스트 등)를 포함
+-  컬럼표시는 반드시 정렬되어야 함
+-  정렬은 일반 마크다운처럼 `:`로 표시
+-  표 제목은 표 아래에 `: `다음 표시
+
+## html 
+
+-  html EawBlock`{=html}`을 처리할 수 있음
+
+````html
+```{=html}
+<table>
+  <caption>As described in the section above, Quarto tables are great.</caption>
+  <thead>
+    <tr>
+      <th>Header 1</th>
+      <th>Header 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+    <td><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/African_Bush_Elephant.jpg/220px-African_Bush_Elephant.jpg" alt="African Bush Elephant" /></td>
+      <td>Regular output</td>
+    </tr>
+  </tbody>
+</table>
+```
+````
+
+-  문서의 `yml`, `div` 속성, 코드 청크에 `html-table-processing: nome` 설정하면 html 테이블을 처리하지 않음
+
+```yml
+---
+format:
+  html:
+    html-table-processing: none
+---
+```
+
+````r
+```{r}
+#| html-table-processing: none
+
+# R Code that generates an HTML table
+```
+````
+
+```md
+::: {html-table-processing="none"}
+
+Content with HTML tables you don't want processed.
+
+:::
+```

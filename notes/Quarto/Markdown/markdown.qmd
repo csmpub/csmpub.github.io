@@ -1,0 +1,12 @@
+---
+title: 마크다운 기초
+date: 2026-12-05
+categories:
+    - markdown
+toc: true
+toc-expand: true
+reference-location: margin
+---
+
+Quarto는 [John Gruber](https://daringfireball.net/projects/markdown/)가 고안한 마크다운에서 확장된 [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown)에 기초함
+

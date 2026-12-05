@@ -1,0 +1,10 @@
+---
+title: Quarto 개요
+---
+
+an open-source scientific and technical publishing system
+
+[Jupyter](https://jupyter.org) 노트북, 기타 편집기에서 마크다운 [Markdown](https://www.markdownguide.org) 텍스트로 작성한 문서를 재현가능한 프리젠테이션, 대시보드, 웹사이트, 블로그, 책으로 변환하는 프로그램
+
+[Pandoc](https://pandoc.org) [Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown)을 사용하면 방정식, 인용 및 교차 참조, 그림 패널 콜아웃 등을 적용할 수 있음
+
