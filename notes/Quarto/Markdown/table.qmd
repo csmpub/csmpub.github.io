@@ -10,18 +10,20 @@ reference-location: margin
 
 markdown, list, grid, html table 및 사용자 설정 등
 
+[Quarto > Guide > Authoring > Tables](https://quarto.org/docs/authoring/tables.html)
+
 ## Markdown table
 
 ### 형식
 
 ```md
-| default  | left | center | right |
+| 기본      | 왼쪽  | 중앙    | 오른쪽  |
 |----------|:-----|:------:|------:|
-| contents | 5785 |   156  |  45.3 |
+| 항목      | 스펙  |   단위  |  45.3 |
 
 : table cation {#tbl-refs tbl-colwidths="[55, 15, 15, 15]" .bootstrap .class}
 
-See @tbl-refs for details.
+세부 내용은 @tbl-refs 참조.
 ```
 
 ::: {.callout-tip}
@@ -60,24 +62,24 @@ tbl-colwidths: [75, 25]
 ```md
 ::: {#tbl-panel layout-ncol=2}
 
-: First table {#tbl-first}
+: 첫번째 작은 표 {#tbl-first}
 
-col11 | col12 | col13
+열11 | 열12 | 열13
 ----|---|---
 A | B | C
 D | E | F
 
-: Second table {#tbl-second}
+: 작은 표 두번째 {#tbl-second}
 
-col21 | col22 | col23
+열21 | 열22 | 열23
 ----|---|---
 11 | 15 | 20
 30 | 40 | 50
 
-Table Caption (Main)
+표 제목
 :::
 
-See @tbl-first, and @tbl-second for further information.
+표 @tbl-first, @tbl-second 참조.
 ```
 
 -  표 제목의 위치는 문서 `yml`에 지정
@@ -92,23 +94,23 @@ tbl-cap-location: top    # bottom, margin
 
 ```r
 #| label: tbl-cars
-#| tbl-cap: "Cars"
+#| tbl-cap: "차량 배기량"
 #| tbl-colwidths: [60,40]
 
 kable(head(cars))
 ```
 
 ```r
-#| label: tbl-example
-#| tbl-cap: "Example"
+#| label: tbl-sample
+#| tbl-cap: "서브 표 샘플"
 #| tbl-subcap: 
-#|   - "Cars"
-#|   - "Pressure"
+#|   - "BOD"
+#|   - "CO2흡수량"
 #| layout-ncol: 2
 
 library(knitr)
-kable(head(cars))
-kable(head(pressure))
+kable(head(BOD))
+kable(head(CO2))
 ```
 
 -  코드 청크로 생성된 표에 스타일을 적용하지 않으려면 `plain` 클래스 사용
@@ -143,21 +145,21 @@ Table Caption
 
 ```md
 ::: {.list-table}
-- - Function
-  - Description
+- - 함수명
+  - 설명
 
 - - `sum()`
-  - Add values:
+  - 더하기:
 
-    ```python
-    sum([1, 2, 3])
+    ```r
+    sum(1:10)
     ```
 
-- - `len()`
-  - Count items:
+- - `length()`
+  - 요소의 수 계산:
 
-    - Works on lists
-    - Works on strings
+    - list에 적용 가능
+    - string에 적용 가능
 :::
 ```
 
@@ -169,22 +171,22 @@ Table Caption
 
 ```md
 ::: {.list-table}
-- - []{colspan=2} Item
-  - Price
+- - []{colspan=2} 품목
+  - 가격
 
-- - []{rowspan=2} Citrus
-  - Orange
-  - 0.90
+- - []{rowspan=2} 필기구
+  - 볼펜
+  - 1,800
 
-- - Lemon
-  - 0.80
+- - 네임펜
+  - 800
 
-- - []{rowspan=2} Stone Fruit
-  - Peach
-  - 1.20
+- - []{rowspan=2} 바인더
+  - 클리어파일
+  - 4,000
 
-- - Plum
-  - 1.00
+- - 파일케이스
+  - 5,000
 :::
 ```
 
@@ -217,27 +219,6 @@ Table Caption
 ## html 
 
 -  html EawBlock`{=html}`을 처리할 수 있음
-
-````html
-```{=html}
-<table>
-  <caption>As described in the section above, Quarto tables are great.</caption>
-  <thead>
-    <tr>
-      <th>Header 1</th>
-      <th>Header 2</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-    <td><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/African_Bush_Elephant.jpg/220px-African_Bush_Elephant.jpg" alt="African Bush Elephant" /></td>
-      <td>Regular output</td>
-    </tr>
-  </tbody>
-</table>
-```
-````
-
 -  문서의 `yml`, `div` 속성, 코드 청크에 `html-table-processing: nome` 설정하면 html 테이블을 처리하지 않음
 
 ```yml
@@ -252,14 +233,11 @@ format:
 ```{r}
 #| html-table-processing: none
 
-# R Code that generates an HTML table
 ```
 ````
 
 ```md
 ::: {html-table-processing="none"}
-
-Content with HTML tables you don't want processed.
 
 :::
 ```
