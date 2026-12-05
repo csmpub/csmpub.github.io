@@ -1,12 +1,5 @@
 [
   {
-    "objectID": "notes/dummy.html",
-    "href": "notes/dummy.html",
-    "title": "dummy",
-    "section": "",
-    "text": "dummy file for testing layout"
-  },
-  {
     "objectID": "drafts/수학자는_끝인가.html",
     "href": "drafts/수학자는_끝인가.html",
     "title": "AI가 수학 난제를 증명 했다고?",
@@ -23,8 +16,116 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Home",
+    "title": "How to …",
     "section": "",
-    "text": "정렬\n      기본\n      \n        날짜 - 오름차순\n      \n      \n        날짜 - 내림차순\n      \n      \n        제목\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n날짜\n\n\n\n제목\n\n\n\n요약\n\n\n\n\n\n\n\n\n25.04.01\n\n\ndummy\n\n\n\n\n\n\n\n\n\n일치 없음"
+    "text": "이런 저런 주제들의 요약\n\n\n\n\n\n\n   \n    \n    \n      정렬\n      기본\n      \n        날짜 - 오름차순\n      \n      \n        날짜 - 내림차순\n      \n      \n        제목\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n날짜\n\n\n\n제목\n\n\n\n요약\n\n\n\n\n\n\n\n\n26.12.05\n\n\nSurface Go 1세대 활용\n\n\n\n\n\n\n\n\n\n일치 없음"
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html",
+    "href": "notes/system_config/SurfaceGo.html",
+    "title": "Surface Go 1세대 활용",
+    "section": "",
+    "text": "2018년 7월 출시된 고물기기 Cutefish Linux로 활용해 보기\nSurface Go(1세대) 사양 및 기능",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#cutefish",
+    "href": "notes/system_config/SurfaceGo.html#cutefish",
+    "title": "Surface Go 1세대 활용",
+    "section": "Cutefish",
+    "text": "Cutefish\n한동안 개발 중단 되었다가 2026년 다시 시작된 Cutefish Linux를 2018년 출시된 “Surface Go (1세대)”에 설치해 사용해 본다.\nCutefish: Linux distribution designed with Mac users in mind\n\nCutefish 설치 iso 파일 다운로드\nBoot USB 생성(Ventoy, Rufus 사용)\n전원과 볼륨 업 눌러서 Surface Go 설정 진입\nSecure Boot 해제, 부트 디바이스 순서 조정\nCutefish Boot USB로 부팅 및 설치",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#한글-입력기",
+    "href": "notes/system_config/SurfaceGo.html#한글-입력기",
+    "title": "Surface Go 1세대 활용",
+    "section": "한글 입력기",
+    "text": "한글 입력기\n설치 과정에서 한글을 선택해도 입력기는 설치되지 않음\n\n한글 입력기 설치\n\nsudo update\nsudo apt install fcitx5-hangeul\n\n한글 입력기 설정\n\nFcitx 5 설정 앱 실행 후 입력기 한글 추가(키보드-한국어 아님)",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#기본-설치",
+    "href": "notes/system_config/SurfaceGo.html#기본-설치",
+    "title": "Surface Go 1세대 활용",
+    "section": "1. 기본 설치",
+    "text": "1. 기본 설치\n# 저장소 업데이트\nsudo apt update\n# 기본설치 vi 제거\nsudo apt remove vim-tiny\n# vim 및 기타 유틸리티 설치\nsudo apt install vim-nox fzf zoxide ripgrep bat wl-clipboard\n# batcat으로 설치되었는지 확인(출력 없으면 bat으로 설치)\ncommand -v batcat\n# 출력결과(/usr/bin/batcat) bat으로 링크\nmkdir -p ~/.local/bin\nln -s \"$(command -v batcat)\" ~/.local/bin/bat",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#bash-설정",
+    "href": "notes/system_config/SurfaceGo.html#bash-설정",
+    "title": "Surface Go 1세대 활용",
+    "section": "2. bash 설정",
+    "text": "2. bash 설정\n\n$XDG_CONFIG_HOME/bash/bashrc\n\n# set history file\nif [ -z \"${XDG_STATE_HOME:-}\" ]; then\n  export XDG_STATE_HOME=\"$HOME/.local/state\"\nfi\nmkdir -p \"$XDG_STATE_HOME/bash\"\nexport HISTFILE=\"$XDG_STATE_HOME/bash/history\"\n# set history options\nshopt -s histappend\nshopt -s cmdhist\nshopt -s histverify\nHISTCONTROL=ignoreboth:erasedups\nHISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'\nHISTTIMEFORMAT='%F %T  '\nPROMPT_COMMAND='history -a'\n\n# set bash options\nshopt -s autocd\nshopt -s cdspell \nshopt -s dirspell\nshopt -s nocaseglob\n\n# set completion key bindings\nif [ -f \"$XDG_CONFIG_HOME/bash/inputrc\" ]; then\n  bind -f \"$XDG_CONFIG_HOME/bash/inputrc\"\nfi\n\n# set aliases\nalias grep='grep --color=auto'\n\n# set manpager and define help function for --help\nif command -v bat &gt;/dev/null 2&gt;&1; then\n  export MANPAGER=\"sh -c 'col -bx | bat -plman'\"\n  export MANROFFOPT=\"-c\"\n  help() {\n    \"$@\" --help 2&gt;&1 | bat -plhelp \n  }\nfi\n\n# setup shell integration for command line utilities\n[ command -v fzf &gt;/dev/null 2&gt;&1 ] || eval \"$(fzf --bash)\"\n[ command -v zoxide &gt;/dev/null 2&gt;&1 ] || eval \"$(zoxide init bash)\"\n\n$XDG_CONFIG_HOME/bash/inputrc\n\n# set completions\nset completion-ignore-case on\nset completion-map-case on\nset show-all-if-ambiguous on\nset menu-complete-display-prefix on\nset mark-directories on\n\"\\t\": menu-complete",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#vim-설정",
+    "href": "notes/system_config/SurfaceGo.html#vim-설정",
+    "title": "Surface Go 1세대 활용",
+    "section": "3. vim 설정",
+    "text": "3. vim 설정\n\nvim-tiny 삭제 후 vim-nox 설치 (시스템 클립보드 미지원)\nxdg 설치 미지원 버전은 xdg.vim을 vim 설정 폴더에 저장\nWayland 환경: wl-clipboard 패키지 설치하여 사용\n$XDG_CONFIG_HOME/vim/vimrc\n\n\" apply default configurations\nsource $VIMRUNTIME/vimrc_example.vim\n\" and xdg base directory specification\nsource $XDG_CONFIG_HOME/vim/xdg.vim\n\n\" ----- set options\nset number\nset laststatus=2\n\n\" ----- set plugins using vim-plug\ncall plug#begin()\n\nPlug 'itchyny/lightline.vim'\n\nPlug 'junegunn/fzf', { 'do': { -&gt; fzf#install() } }\nPlug 'junegunn/fzf.vim'\n\ncall plug#end()\n\n\" ----- set key bindings\nlet mapleader = \" \"\n\n\" for netrw\nnnoremap &lt;leader&gt;cd :Ex&lt;CR&gt;\n\n\" for fzf.vim\nnnoremap &lt;leader&gt;ft :Files&lt;CR&gt;\nnnoremap &lt;leader&gt;fr :History&lt;CR&gt;\nnnoremap &lt;leader&gt;fb :Buffers&lt;CR&gt;\nnnoremap &lt;leader&gt;fw :Windows&lt;CR&gt;\nnnoremap &lt;leader&gt;fm :Marks&lt;CR&gt;\n\" for Ripgrep\nnnoremap &lt;leader&gt;rg :Rg&lt;Space&gt;\n\n\" for wl-copy, wl-paste\nxnoremap &lt;leader&gt;y y:call system('wl-copy', @\")&lt;CR&gt;\nnnoremap &lt;leader&gt;Y :.w !wl-copy&lt;CR&gt;&lt;CR&gt;\nnnoremap &lt;leader&gt;p :read !wl-paste --no-newline&lt;CR&gt;",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#r-개발환경",
+    "href": "notes/system_config/SurfaceGo.html#r-개발환경",
+    "title": "Surface Go 1세대 활용",
+    "section": "4. R 개발환경",
+    "text": "4. R 개발환경\n\nR 및 기본 개발 도구\nsudo update\nsudo apt install -y r-base r-base-dev build-essential\n\n\n패키지 관리 도구\n\ngit, curl, wget 은 배포판에 포함되어 있을 수도 있음\n아래 나열된 리이브러리 외에도 필요한 추가 라이브러리 있을 수 있음\n다른 라이브러리들은 R에서 패키지 설치 전에 확인 후 설치(pak 사용)\n\nsudo apt update\nsudo apt install gfortran cmake xml2 ragg pandoc \\\n  libcurl4-openssl-dev libssl-dev libxlm2-dev \\\n  libfontconfig1-dev libfreetype6-dev libpng-dev \\\n  libtiff5-dev libjpeg-dev libicu-dev \\\n  libpq-dev libsqlite3-dev libmariadb-dev \\\n  libsaas-dev libgit2-dev\n\n\nR 패키지\n\nPackage pak\n\n리눅스 용 R은 패키지를 소스에서 컴파일하여 설치하는 방식을 사용함\n관련 시스템 라이브러리와 의존성 패키지들이 모두 설치되어 있어야 에러나지 않음\n도움을 줄 수 있는 패키지 pak을 가장 먼저 설치\n\n# 터미널: R 시작\nR\n# R 종료\n&gt; q()\n# R 콘솔: package \"pak\" 설치\n&gt; install.packages(\"pak\")\n# 에러가 나는지 잘 보고, 필요하면 시스템 라이브러를 추가 설치\n# 설치 완료 후 pak 패키지가 필요한 나머지 패키지들 추가 설치\n&gt; pak::pak_install_eatra()\n\n이후 R 콘솔에서 패키지 설치 전 system dependencies를 확인 후 설치\n\n&gt; pak::pkg_sysreqs(\"package_name\")\n\n\nRCpp, languageserver, jgt, tidyverse\n\nR 콘솔에서 pak::pkg_sysreqs(\"Rcpp\") 처럼 확인 후 필요한 라이브러리가 있으면 먼저 시스템에서 설치한 후 해당 패키지 설치\n위 패키지 들을 설치하면 이후 다른 패키지들은 크게 시스템 의존성 문제가 발생하지 않을 것\n\n\n\n\nQuarto\nQuarto &gt; Get Started에서 다운로드 및 설치\nsudo update\nsudo apt install ./quarto-1.11.9-linux-amd64.deb\n\n\nVSCode\nVisual Studio Code에서 다운로드 및 설치\nsudo update\nsudo apt install ./code_1.149.0-17967719_amd64.deb\n\n\nRStudio\nIntroduction &gt; Download RStudio에서 다운로드 및 설치\nsudo update\nsudo apt install ./rstudio-2026.11.1-204-amd64",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#gui-프로그램",
+    "href": "notes/system_config/SurfaceGo.html#gui-프로그램",
+    "title": "Surface Go 1세대 활용",
+    "section": "5. GUI 프로그램",
+    "text": "5. GUI 프로그램\n\nObsidian\n\n로컬 기기에 비공개로 노트 저장 (Sync는 유료 서비스 이용)\n노트간 연결로 본인만의 지식정보시스템 구축(KMS, 2nd brain)\nGit cimmunity plugin 사용하면 무료로 노트 연동할 수 있음\n\nSharpen your thinking: The free and flexible app for your private thoughts\n\n\nSimplenote\n\nWindows, macOS, Linux, Android, iOS를 지원하는 노트 앱\n노트 Sync 지원으로 여러 기기에서 작성한 노트가 연동됨\n마크다운(MarkDown) 지원\n\nThe simplest way to keep notes\n\n\nLocalsend\n\nWindows, macOS, Linux, Android, iOS를 지원하는 파일 송/수신 유틸리티\n로컬 네트워크안에서 종단 간 암호화로 사용자와 수신자만 파일에 접근할 수 있음\n\nShare files without the cloud\n\n\nArtCraft 시리즈\n\n오픈소스로 제공하는 수많은 툴(계속 늘어나고 있음)\n\nCrafting Apps\n가벼운 메일 클라이언트로 MailCraft, 그 외 필요한 오피스 계열 및 Adobe 계열 Crafts 설치\n\nMailCraft, PdfCraft\nGridCraft, WordCraft, DeckCraft\nVectorCradt, DesignCraft",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
+  },
+  {
+    "objectID": "notes/system_config/SurfaceGo.html#설치-후기",
+    "href": "notes/system_config/SurfaceGo.html#설치-후기",
+    "title": "Surface Go 1세대 활용",
+    "section": "설치 후기",
+    "text": "설치 후기\n\n정보\n\nOS: Debian GNU/Linux 13 (trixie) x86_64\nHost: Surface Go (1)\nKernel: Linux 6.12.118+deb13-amd64\nShell: bash 5.2.37\nDE: Cutefish\nWM: cutefish-compositor (Wayland)\n\n\n\n후기\n\n거의 고물 수준 기기가 빠릿하게 잘 돌아가고 있음 (휴대성 매우 만족)\n현재 Surface Pen은 미지원 (Ubuntu 등 다른 배포판에서는 작동함)",
+    "crumbs": [
+      "자유 노트",
+      "시스템 설정",
+      "Surface Go 1세대 활용"
+    ]
   }
 ]
