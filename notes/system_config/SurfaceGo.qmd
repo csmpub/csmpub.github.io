@@ -1,0 +1,307 @@
+---
+title: Surface Go 1세대 활용
+date: 2026-12-05
+categories:
+    - Linux Cutefish
+    - Surface Go
+format: 
+    html: 
+        code-fold: true
+toc: true
+toc-expand: true
+---
+
+2018년 7월 출시된 고물기기 Cutefish Linux로 활용해 보기
+
+[Surface Go(1세대) 사양 및 기능](https://support.microsoft.com/ko-kr/surface/models/surface-go-1st-gen-specs-and-features)
+
+## Cutefish
+
+한동안 개발 중단 되었다가 2026년 다시 시작된 Cutefish Linux를 2018년 출시된 "Surface Go (1세대)"에 설치해 사용해 본다. 
+
+[Cutefish: Linux distribution designed with Mac users in mind](https://cutefish.org) 
+
+1.  Cutefish 설치 iso 파일 다운로드
+1.  Boot USB 생성(Ventoy, Rufus 사용)
+1.  전원과 볼륨 업 눌러서 Surface Go 설정 진입
+1.  Secure Boot 해제, 부트 디바이스 순서 조정
+1.  Cutefish Boot USB로 부팅 및 설치
+
+## 한글 입력기
+
+설치 과정에서 한글을 선택해도 입력기는 설치되지 않음
+
+-  한글 입력기 설치
+
+```bash
+sudo update
+sudo apt install fcitx5-hangeul
+```
+
+-  한글 입력기 설정
+
+`Fcitx 5 설정` 앱 실행 후 입력기 `한글` 추가(`키보드-한국어` 아님)
+
+## 1. 기본 설치
+
+```bash
+# 저장소 업데이트
+sudo apt update
+# 기본설치 vi 제거
+sudo apt remove vim-tiny
+# vim 및 기타 유틸리티 설치
+sudo apt install vim-nox fzf zoxide ripgrep bat wl-clipboard
+# batcat으로 설치되었는지 확인(출력 없으면 bat으로 설치)
+command -v batcat
+# 출력결과(/usr/bin/batcat) bat으로 링크
+mkdir -p ~/.local/bin
+ln -s "$(command -v batcat)" ~/.local/bin/bat
+```
+
+## 2. bash 설정
+
+-  `$XDG_CONFIG_HOME/bash/bashrc`
+
+```bash
+# set history file
+if [ -z "${XDG_STATE_HOME:-}" ]; then
+  export XDG_STATE_HOME="$HOME/.local/state"
+fi
+mkdir -p "$XDG_STATE_HOME/bash"
+export HISTFILE="$XDG_STATE_HOME/bash/history"
+# set history options
+shopt -s histappend
+shopt -s cmdhist
+shopt -s histverify
+HISTCONTROL=ignoreboth:erasedups
+HISTIGNORE='ls:ll:la:cd:pwd:exit:clear:history:bg:fg'
+HISTTIMEFORMAT='%F %T  '
+PROMPT_COMMAND='history -a'
+
+# set bash options
+shopt -s autocd
+shopt -s cdspell 
+shopt -s dirspell
+shopt -s nocaseglob
+
+# set completion key bindings
+if [ -f "$XDG_CONFIG_HOME/bash/inputrc" ]; then
+  bind -f "$XDG_CONFIG_HOME/bash/inputrc"
+fi
+
+# set aliases
+alias grep='grep --color=auto'
+
+# set manpager and define help function for --help
+if command -v bat >/dev/null 2>&1; then
+  export MANPAGER="sh -c 'col -bx | bat -plman'"
+  export MANROFFOPT="-c"
+  help() {
+    "$@" --help 2>&1 | bat -plhelp 
+  }
+fi
+
+# setup shell integration for command line utilities
+[ command -v fzf >/dev/null 2>&1 ] || eval "$(fzf --bash)"
+[ command -v zoxide >/dev/null 2>&1 ] || eval "$(zoxide init bash)"
+```
+
+-  `$XDG_CONFIG_HOME/bash/inputrc`
+
+```bash
+# set completions
+set completion-ignore-case on
+set completion-map-case on
+set show-all-if-ambiguous on
+set menu-complete-display-prefix on
+set mark-directories on
+"\t": menu-complete
+```
+
+## 3. vim 설정
+
+-  vim-tiny 삭제 후 vim-nox 설치 (시스템 클립보드 미지원)
+-  xdg 설치 미지원 버전은 xdg.vim을 vim 설정 폴더에 저장
+-  Wayland 환경: wl-clipboard 패키지 설치하여 사용
+
+-  `$XDG_CONFIG_HOME/vim/vimrc`
+
+```txt
+" apply default configurations
+source $VIMRUNTIME/vimrc_example.vim
+" and xdg base directory specification
+source $XDG_CONFIG_HOME/vim/xdg.vim
+
+" ----- set options
+set number
+set laststatus=2
+
+" ----- set plugins using vim-plug
+call plug#begin()
+
+Plug 'itchyny/lightline.vim'
+
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
+
+call plug#end()
+
+" ----- set key bindings
+let mapleader = " "
+
+" for netrw
+nnoremap <leader>cd :Ex<CR>
+
+" for fzf.vim
+nnoremap <leader>ft :Files<CR>
+nnoremap <leader>fr :History<CR>
+nnoremap <leader>fb :Buffers<CR>
+nnoremap <leader>fw :Windows<CR>
+nnoremap <leader>fm :Marks<CR>
+" for Ripgrep
+nnoremap <leader>rg :Rg<Space>
+
+" for wl-copy, wl-paste
+xnoremap <leader>y y:call system('wl-copy', @")<CR>
+nnoremap <leader>Y :.w !wl-copy<CR><CR>
+nnoremap <leader>p :read !wl-paste --no-newline<CR>
+```
+
+## 4. R 개발환경
+
+### R 및 기본 개발 도구
+
+```bash
+sudo update
+sudo apt install -y r-base r-base-dev build-essential
+```
+
+### 패키지 관리 도구
+
+-  `git`, `curl`, `wget` 은 배포판에 포함되어 있을 수도 있음
+-  아래 나열된 리이브러리 외에도 필요한 추가 라이브러리 있을 수 있음
+-  다른 라이브러리들은 R에서 패키지 설치 전에 확인 후 설치(`pak` 사용)
+
+```bash
+sudo apt update
+sudo apt install gfortran cmake xml2 ragg pandoc \
+  libcurl4-openssl-dev libssl-dev libxlm2-dev \
+  libfontconfig1-dev libfreetype6-dev libpng-dev \
+  libtiff5-dev libjpeg-dev libicu-dev \
+  libpq-dev libsqlite3-dev libmariadb-dev \
+  libsaas-dev libgit2-dev
+```
+
+### R 패키지
+
+#### Package `pak`
+
+-  리눅스 용 R은 패키지를 소스에서 컴파일하여 설치하는 방식을 사용함
+-  관련 시스템 라이브러리와 의존성 패키지들이 모두 설치되어 있어야 에러나지 않음
+-  도움을 줄 수 있는 패키지 `pak`을 가장 먼저 설치
+
+```bash
+# 터미널: R 시작
+R
+# R 종료
+> q()
+```
+
+```r
+# R 콘솔: package "pak" 설치
+> install.packages("pak")
+# 에러가 나는지 잘 보고, 필요하면 시스템 라이브러를 추가 설치
+# 설치 완료 후 pak 패키지가 필요한 나머지 패키지들 추가 설치
+> pak::pak_install_eatra()
+```
+
+-  이후 R 콘솔에서 패키지 설치 전 `system dependencies`를 확인 후 설치
+
+```r
+> pak::pkg_sysreqs("package_name")
+```
+
+#### RCpp, languageserver, jgt, tidyverse
+
+-  R 콘솔에서 `pak::pkg_sysreqs("Rcpp")` 처럼 확인 후 필요한 라이브러리가 있으면 먼저 시스템에서 설치한 후 해당 패키지 설치
+-  위 패키지 들을 설치하면 이후 다른 패키지들은 크게 시스템 의존성 문제가 발생하지 않을 것 
+
+### Quarto
+
+[Quarto > Get Started](https://quarto.org/docs/get-started/)에서 다운로드  및 설치
+
+```bash
+sudo update
+sudo apt install ./quarto-1.11.9-linux-amd64.deb
+```
+
+### VSCode
+
+[Visual Studio Code](https://code.visualstudio.com/)에서 다운로드 및 설치
+
+```bash
+sudo update
+sudo apt install ./code_1.149.0-17967719_amd64.deb
+```
+
+### RStudio
+
+[Introduction > Download RStudio](https://docs.posit.co/ide/user/download.html)에서 다운로드 및 설치
+
+```bash
+sudo update
+sudo apt install ./rstudio-2026.11.1-204-amd64
+```
+
+## 5. GUI 프로그램
+
+### Obsidian
+
+-  로컬 기기에 비공개로 노트 저장 (Sync는 유료 서비스 이용)
+-  노트간 연결로 본인만의 지식정보시스템 구축(KMS, 2nd brain)
+-  Git cimmunity plugin 사용하면 무료로 노트 연동할 수 있음
+
+[Sharpen your thinking: The free and flexible app for your private thoughts](https://obsidian.md)
+
+### Simplenote
+
+-  Windows, macOS, Linux, Android, iOS를 지원하는 노트 앱
+-  노트 Sync 지원으로 여러 기기에서 작성한 노트가 연동됨
+-  마크다운(MarkDown) 지원
+
+[The simplest way to keep notes](https://simplenote.com)
+
+### Localsend
+
+-  Windows, macOS, Linux, Android, iOS를 지원하는 파일 송/수신 유틸리티
+-  로컬 네트워크안에서 종단 간 암호화로 사용자와 수신자만 파일에 접근할 수 있음
+
+[Share files without the cloud](https://localsend.org)
+
+### ArtCraft 시리즈
+
+-  오픈소스로 제공하는 수많은 툴(계속 늘어나고 있음)
+
+[Crafting Apps](https://getartcraft.com/apps)
+
+가벼운 메일 클라이언트로 MailCraft, 그 외 필요한 오피스 계열 및 Adobe 계열 Crafts 설치 
+
+-  MailCraft,  PdfCraft
+-  GridCraft, WordCraft, DeckCraft
+-  VectorCradt, DesignCraft
+
+## 설치 후기
+
+### 정보
+
+-  OS: Debian GNU/Linux 13 (trixie) x86_64
+-  Host: Surface Go (1)
+-  Kernel: Linux 6.12.118+deb13-amd64
+-  Shell: bash 5.2.37
+-  DE: Cutefish
+-  WM: cutefish-compositor (Wayland)
+
+### 후기
+
+-  거의 고물 수준 기기가 빠릿하게 잘 돌아가고 있음 (휴대성 매우 만족)
+-  현재 Surface Pen은 미지원 (Ubuntu 등 다른 배포판에서는 작동함)

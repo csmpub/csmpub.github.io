@@ -1,23 +1,24 @@
 ---
-title: "Home"
+title: "How to ..."
+
 listing:
     type: table
-    contents: notes
+    contents:
+      - notes
+      - "!index.qmd"
+      - "!intro.qmd"
     categories: unnumbered
     fields: 
       - date
       - title
       - description
+
 language: 
   listing-page-field-description: "요약"
-format: 
-  html: 
-    page-layout: full
-toc: false
-date-format: "YY.MM.DD"
+
 sidebar: home
 ---
 
 ---
 
-\
+이런 저런 주제들의 요약

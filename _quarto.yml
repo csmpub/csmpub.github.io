@@ -13,22 +13,22 @@ website:
 #      - text: "How to ..."
 #        href: "https://comp.csmpub.com/index.html"
 
-    right:
-        - text: "Data Resources"
-          href: "https://data.csmpub.com/resources.html"
-        - text: "Data Downloads"
-          href: "https://data.csmpub.com/downloads.html"
+#    right:
+#        - text: "Data Resources"
+#          href: "https://data.csmpub.com/resources.html"
+#        - text: "Data Downloads"
+#          href: "https://data.csmpub.com/downloads.html"
 
   sidebar:
     - id: home
       style: floating
-      contents:
+      contents: notes
 #        - text: "How to ..."
 #          href: "https://comp.csmpub.com/index.html" 
-        - text: "Data Resources"
-          href: "https://data.csmpub.com/resources.html" 
-        - text: "Data Downloads"
-          href: "https://data.csmpub.com/downloads.html" 
+#        - text: "Data Resources"
+#          href: "https://data.csmpub.com/resources.html" 
+#        - text: "Data Downloads"
+#          href: "https://data.csmpub.com/downloads.html" 
 
 format:
   html:
@@ -40,3 +40,5 @@ format:
 
 lang: ko
 language: korean.yml
+
+date-format: "YY.MM.DD"
