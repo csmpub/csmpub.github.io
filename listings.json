@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/notes/system_config/config_bash.html",
       "/notes/system_config/SurfaceGo.html"
     ]
   }
