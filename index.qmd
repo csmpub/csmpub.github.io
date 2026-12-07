@@ -12,6 +12,8 @@ listing:
       - date
       - title
       - description
+    sort: 
+      - date desc
 
 language: 
   listing-page-field-description: "요약"

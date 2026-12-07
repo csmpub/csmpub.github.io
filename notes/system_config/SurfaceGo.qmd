@@ -1,6 +1,6 @@
 ---
 title: Surface Go 1세대 활용
-date: 2026-12-05
+date: 2026-12-01
 categories:
     - Linux
     - Cutefish

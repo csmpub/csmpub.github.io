@@ -1,6 +1,6 @@
 ---
 title: Quarto 마크다운 기초
-date: 2026-12-05
+date: 2026-12-02
 categories:
     - markdown
 toc: true

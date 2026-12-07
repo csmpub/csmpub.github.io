@@ -1,6 +1,6 @@
 ---
 title: Bash 설정
-date: 2026-12-05
+date: 2026-12-03
 categories:
     - bash
     - config
