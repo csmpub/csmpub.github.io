@@ -76,7 +76,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed slimcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -354,7 +354,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../notes/Quarto/Markdown/table.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../notes/Quarto/Markdown/quarto-table.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Quarto 표</span></a>
   </div>
 </li>
@@ -369,11 +369,19 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">목차</h2>
+   
+  <ul>
+  <li><a href="#문단-줄바꿈" id="toc-문단-줄바꿈" class="nav-link active" data-scroll-target="#문단-줄바꿈">문단, 줄바꿈</a></li>
+  <li><a href="#제목-headings" id="toc-제목-headings" class="nav-link" data-scroll-target="#제목-headings">제목 Headings</a></li>
+  <li><a href="#텍스트-서식formatting" id="toc-텍스트-서식formatting" class="nav-link" data-scroll-target="#텍스트-서식formatting">텍스트 서식(Formatting)</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">종합장</li><li class="breadcrumb-item"><a href="../../../notes/Quarto/intro.html">Quarto</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/markdown.html">Markdown</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/markdown.html">마크다운 기초</a></li></ol></nav>
@@ -405,7 +413,137 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Quarto는 <a href="https://daringfireball.net/projects/markdown/">John Gruber</a>가 고안한 마크다운에서 확장된 <a href="https://pandoc.org/MANUAL.html#pandocs-markdown">Pandoc Markdown</a>에 기초함</p>
+<section id="문단-줄바꿈" class="level3">
+<h3 class="anchored" data-anchor-id="문단-줄바꿈">문단, 줄바꿈</h3>
+<ul>
+<li>문단<sub>Paragraphs</sub>은 하나 이상의 연속된 행(연속된 행들은 하나의 문단으로 렌더링, newline: soft break)</li>
+<li>같은 문단 안에서 줄을 바꾸<sub>Line&nbsp;Breaks</sub>려면 둘 이상의 빈칸으로 끝나거나 <code>\ + newline</code> 필요(hard break)</li>
+</ul>
+</section>
+<section id="제목-headings" class="level3">
+<h3 class="anchored">제목 Headings</h3>
+<ul>
+<li>ATX 타입: 단계를 표현하는 1 ~ 6개의 해시(<code>#</code>)문자 (제목 뒤의 임의 갯수 해시는 옵션)</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>마크다운 소스</th>
+<th>렌더링 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code># Heading1</code></td>
+<td><h1 id="heading1">Heading1</h1></td>
+</tr>
+<tr class="even">
+<td><code>## Heading2</code></td>
+<td><h2 id="heading2" class="anchored" data-anchor-id="제목-headings">Heading2</h2></td>
+</tr>
+<tr class="odd">
+<td><code>### Heading3</code></td>
+<td><h3 id="heading3" class="anchored">Heading3</h3></td>
+</tr>
+<tr class="even">
+<td><code>#### Heading4</code></td>
+<td><h4 id="heading4" class="anchored">Heading4</h4></td>
+</tr>
+<tr class="odd">
+<td><code>##### Heading5</code></td>
+<td><h5 id="heading5" class="anchored">Heading5</h5></td>
+</tr>
+<tr class="even">
+<td><code>###### Heading6</code></td>
+<td><h6 id="heading6" class="anchored">Heading6</h6></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Setext 타입: 임의 숫자의 <code>=</code>(1단계) 과 <code>-</code>(2단계)로 밑줄</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>마크다운 소스</th>
+<th>렌더링 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><pre><code>Level-one Heading
+=================</code></pre></td>
+<td><h1 id="level-one-heading">Level-one Heading</h1></td>
+</tr>
+<tr class="even">
+<td><pre><code>Level-two Heading
+-----------------</code></pre></td>
+<td><h2 id="level-two-heading" class="anchored">Level-two Heading</h2></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="텍스트-서식formatting" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="텍스트-서식formatting">텍스트 서식(Formatting)</h3>
+<table id="format-text" class="caption-top table">
+<thead>
+<tr class="header">
+<th>마크다운 소스</th>
+<th>렌더링 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>기울임체, 굵은체, 굵은기울임체</p>
+<pre><code>*Italic*,
+**Bold**,
+***BoldItalic***</code></pre></td>
+<td><p><br>
+<em>Italic</em>,<br>
+<strong>Bold</strong>,<br>
+<strong><em>Bold Italic</em></strong></p></td>
+</tr>
+<tr class="even">
+<td><p>윗첨자, 아래첨자</p>
+<pre><code>x^2^, H~2~O, P~seoul\ 74~</code></pre></td>
+<td><p><br>
+x<sup>2</sup>, H<sub>2</sub>O, P<sub>seoul&nbsp;74</sub><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p></td>
+</tr>
+<tr class="odd">
+<td><p>취소선</p>
+<pre><code>~~strikethrough~~</code></pre></td>
+<td><p><br>
+<del>strikethough</del></p></td>
+</tr>
+<tr class="even">
+<td><p>(코드)블록</p>
+<pre><code>`vermatim code`</code></pre></td>
+<td><p><br>
+<code>vermatim code</code></p></td>
+</tr>
+<tr class="odd">
+<td><p>밑줄</p>
+<pre><code>[Underline]{.underline}</code></pre></td>
+<td><p><br>
+<u>Underline</u></p></td>
+</tr>
+<tr class="even">
+<td><p>작은대문자</p>
+<pre><code>[SmallCapitals]{.smallcaps}</code></pre></td>
+<td><p><br>
+<span class="smallcaps">SmallCapitals</span></p></td>
+</tr>
+<tr class="odd">
+<td><p>형광펜(하이라이트)</p>
+<pre><code>[Highlight]{.mark}</code></pre></td>
+<td><p><br>
+<mark>Highlight</mark></p></td>
+</tr>
+</tbody>
+</table>
 
+
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;빈칸은 Escape(<code>\</code>) 해야 함</p></div></div></section>
 
 
 </main> <!-- /main -->
@@ -495,7 +633,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/www\.csmpub\.com");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
