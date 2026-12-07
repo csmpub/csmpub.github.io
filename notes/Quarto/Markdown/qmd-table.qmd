@@ -1,0 +1,584 @@
+---
+title: Quarto 마크다운 표
+date: 2026-12-05
+categories:
+  - markdown
+  - table
+toc: true
+toc-expand: true
+reference-location: margin
+---
+
+markdown, list, grid, html table 및 사용자 설정 등
+
+[Quarto > Guide > Authoring > Tables](https://quarto.org/docs/authoring/tables.html)
+
+## Markdown table
+
+### 형식
+
+**마크다운 소스**
+
+```md
+| 기본      | 왼쪽  | 중앙    | 오른쪽  |
+|----------|:-----|:------:|------:|
+| 항목      | 스펙  |   단위  |  45.3 |
+
+: table cation {#tbl-refs \
+  tbl-colwidths="[55, 15, 15, 15]" \
+  .bootstrap .class}
+세부 내용은 @tbl-refs 참조.
+```
+
+**렌더링**
+
+| 기본      | 왼쪽  | 중앙    | 오른쪽  |
+|----------|:-----|:------:|------:|
+| 항목      | 스펙  |   단위  |  45.3 |
+
+: table cation {#tbl-refs tbl-colwidths="[55, 15, 15, 15]" .bootstrap .class}
+
+세부 내용은 @tbl-refs 참조.
+
+::: {.callout-tip}
+
+## 사용 가능한 bootstrap class
+
+"primary", "secondary", "success", "danger", "warning", "info", "light", "dark", "striped", "hover", "active", "bordered", "borderless", "sm", "responsive", "responsive-sm", "responsive-md", "responsive-lg", "responsive-xl", "responsive-xxl"
+
+:::
+
+### 문법
+
+-  맨 앞과 맨 뒤의 `|`은 생략 가능하며 정렬은 무관함
+-  셀은 문단이나 리스트 같은 블록 요소를 가질 수 없으며 여러 줄로 확장할 수 없음
+-  열 너비보다 넓은 행이 있는 경우 테이블은 전체 텍스트 너비를 차지하고 셀 내용은 래핑
+-  이때 상대 셀 너비는 테이블 헤더와 테이블 본문을 구분하는 줄의 대시 수에 따라 결정\
+    `---|-` 인 경우 첫번째 열은 3/4, 두번째 열은 1/4 차지
+-  컬럼 폭은 표 하부 캡션에 `tbl-colwidth="[pct1, pct2]"`로 지정하거나 문서 `yml`에서 설정
+
+```yml
+---
+tbl-colwidths: [75, 25]
+---
+```
+
+-  상호 참조하려면 표 하부 캡션에 `#tbl-`을 포함하고, 참조할 때는 `@tbl-` 사용\
+    코드 청크로 생성된 표를 상호참조 할 때는 `tbl-` 라벨을 포함
+
+```r
+#| label: tbl-refs
+#| tbl-cap: table to be referenced
+```
+
+-  서브 표는 `div`를 생성하여 구분
+
+**마크다운 소스**
+
+```md
+::: {#tbl-panel layout-ncol=2}
+
+: 첫번째 작은 표 {#tbl-first}
+
+열11 | 열12 | 열13
+----|---|---
+A | B | C
+D | E | F
+
+: 작은 표 두번째 {#tbl-second}
+
+열21 | 열22 | 열23
+----|---|---
+11 | 15 | 20
+30 | 40 | 50
+
+표 제목
+:::
+
+표 @tbl-first, @tbl-second 참조.
+```
+
+**렌더링**
+
+::: {#tbl-panel layout-ncol=2}
+
+: 첫번째 작은 표 {#tbl-first}
+
+열11 | 열12 | 열13
+----|---|---
+A | B | C
+D | E | F
+
+: 작은 표 두번째 {#tbl-second}
+
+열21 | 열22 | 열23
+----|---|---
+11 | 15 | 20
+30 | 40 | 50
+
+표 제목
+:::
+
+표 @tbl-first, @tbl-second 참조.
+
+
+-  표 제목의 위치는 문서 `yml`에 지정
+
+```yml
+---
+tbl-cap-location: top    # bottom, margin
+---
+```
+
+-  옵션들을 코드 청크에 적용
+
+```r
+#| label: tbl-cars
+#| tbl-cap: "차량 배기량"
+#| tbl-colwidths: [60,40]
+
+knitr::kable(head(cars))
+```
+
+```{r}
+#| label: tbl-cars
+#| tbl-cap: "차량 배기량"
+#| tbl-colwidths: [60,40]
+#| echo: false
+
+knitr::kable(head(cars))
+```
+
+```r
+#| label: tbl-sample
+#| tbl-cap: "서브 표 샘플"
+#| tbl-subcap: 
+#|   - "BOD"
+#|   - "CO2흡수량"
+#| layout-ncol: 2
+
+library(knitr)
+kable(head(BOD))
+kable(head(CO2))
+```
+
+```{r}
+#| label: tbl-sample
+#| tbl-cap: "서브 표 샘플"
+#| tbl-subcap:
+#|   - "BOD"
+#|   - "CO2흡수량"
+#| layout-ncol: 2
+#| echo: false
+
+library(knitr)
+kable(head(BOD))
+kable(head(CO2))
+```
+
+
+-  코드 청크로 생성된 표에 스타일을 적용하지 않으려면 `plain` 클래스 사용
+
+```r
+#| lable: tbl-plain
+#| classes: plain
+
+knitr::kable(head(BOD))
+```
+
+```{r}
+#| lable: tbl-plain
+#| classes: plain
+#| echo: false
+
+knitr::kable(head(BOD))
+```
+
+## list table
+
+### 형식
+
+**마크다운 소스**
+
+```md
+::: {#tbl-ref .list-table aligns="l,r" header-rows=0 tbl-colwidth="[75,25]"}
+Table Caption
+
+- - header 1
+  - header 2
+
+- - row 1 col 1
+  - row 1 col 2
+
+- - row 2 col 1
+  - row 2 col 2
+
+:::
+```
+
+**렌더링**
+
+::: {#tbl-ref .list-table aligns="l,r" header-rows=0 tbl-colwidth="[75,25]"}
+Table Caption
+
+- - header 1
+  - header 2
+
+- - row 1 col 1
+  - row 1 col 2
+
+- - row 2 col 1
+  - row 2 col 2
+
+:::
+
+
+### 문법
+
+-  여러 문단이나 코드 블록, 리스트 등 복잡한 콘텐츠 표현에 적합
+
+**마크다운소스**
+
+```md
+::: {.list-table}
+- - 함수명
+  - 설명
+
+- - `sum()`
+  - 더하기:
+
+    ```r
+    sum(1:10)
+    ```
+
+- - `length()`
+  - 요소의 수 계산:
+
+    - list에 적용 가능
+    - string에 적용 가능
+:::
+```
+
+**렌더링**
+
+::: {.list-table}
+- - 함수명
+  - 설명
+
+- - `sum()`
+  - 더하기:
+
+    ```r
+    sum(1:10)
+    ```
+
+- - `length()`
+  - 요소의 수 계산:
+
+    - list에 적용 가능
+    - string에 적용 가능
+:::
+
+
+-  첫번째 줄이 표의 머리글로 쓰임(헤더 없는 표는 `header-rows=0` 적용) 
+-  컬럼 정렬은 `alligns="d, l, r, c"` 사용
+-  컬럼 폭은 `tbl-colwidth="[pct1, pct2]"` 사용
+-  표 제목은 `div` 다음 첫 문단, 상호 참조는 `#tbl-` 사용
+-  서브 표는 쎌 속성(Cell Attribute) `rowspan`, `colspan`으로 정의
+
+**마크다운 소스**
+
+```md
+::: {.list-table}
+- - []{colspan=2} 품목
+  - 가격
+
+- - []{rowspan=2} 필기구
+  - 볼펜
+  - 1,800
+
+- - 네임펜
+  - 800
+
+- - []{rowspan=2} 바인더
+  - 클리어파일
+  - 4,000
+
+- - 파일케이스
+  - 5,000
+:::
+```
+
+**렌더링**
+
+::: {.list-table}
+- - []{colspan=2} 품목
+  - 가격
+
+- - []{rowspan=2} 필기구
+  - 볼펜
+  - 1,800
+
+- - 네임펜
+  - 800
+
+- - []{rowspan=2} 바인더
+  - 클리어파일
+  - 4,000
+
+- - 파일케이스
+  - 5,000
+:::
+
+
+## Grid table
+
+### 형식
+
+**마크다운 소스**
+
+```md
++------------+------------+--------------------+
+| header1    | header2    | header3            |
++:===========+:==========:+====================+
+| row1, col1 | row1, col2 | - row1, col3 item1 |
+|            |            | - row1, col3 item2 |
++------------+------------+--------------------+
+| row1, col1 | row1, col2 | - row1, col3 item1 |
+|            |            | - row1, col3 item2 |
++------------+------------+--------------------+
+
+: Table Caption
+```
+
+**렌더링**
+
++------------+------------+--------------------+
+| header1    | header2    | header3            |
++:===========+:==========:+====================+
+| row1, col1 | row1, col2 | - row1, col3 item1 |
+|            |            | - row1, col3 item2 |
++------------+------------+--------------------+
+| row1, col1 | row1, col2 | - row1, col3 item1 |
+|            |            | - row1, col3 item2 |
++------------+------------+--------------------+
+
+: Table Caption
+
+
+### 문법
+
+-  헤더를 구분하는 라인 `+===+===+`을 생략하면 헤어 없는 표 생성
+-  쎌의 내용은 임의의 블록 요소(여러 문단, 코드 블록, 리스트 등)를 포함
+-  컬럼표시는 반드시 정렬되어야 함
+-  정렬은 일반 마크다운처럼 `:`로 표시
+-  표 제목은 표 아래에 `: `다음 표시
+
+## html 
+
+-  `html` `RawBlock`노드에서 html 테이블을 처리할 수 있음
+
+~~~
+```{=html}
+<table>
+  <caption>Table Caption</caption>
+  <thead>
+    <tr>
+      <th>Header 1</th>
+      <th>Header 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><img src="url" alt="alt text" /></td>
+      <td>Regular output</td>
+    </tr>
+  </tbody>
+</table>
+```
+~~~
+
+### HTML Raw Blocks
+
+-  `span` 또는 `div` 노드의 데이터 속성 `qmd` 또는 `qmd-base64` 사용
+-  `span`, `div` 노드는 데이블 헤더, 푸터, 칸, 제목 어디에든 올 수 있음
+
+~~~
+## HTML Tables Example {#sec-html-tables}
+
+```{=html}
+<table>
+  <caption><span data-qmd="As described in [Section -@sec-html-tables], Quarto are great."></span></caption>
+  <thead>
+    <tr>
+      <th><span data-qmd="_Header 1_"></span></th>
+      <th><span data-qmd="_Header 2_"></span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span data-qmd="{{< video https://www.youtube.com/embed/wo9vZccmqwc title='CERN: The Journey of Discovery' >}}"></span></td>
+      <td>Regular output</td>
+    </tr>
+  </tbody>
+</table>
+```
+~~~
+
+### LaTex Raw Blocks
+
+-  `\QuartoMarkdownBase64{<<base64-encoded-conytent>>}` 사용
+
+~~~
+## LaTeX Tables Example {#sec-latex-tables}
+
+```{=latex}
+\begin{tabular}{ll}
+  % X0hlYWRlciAxXw== is base64 for "_Header 1_"
+  \QuartoMarkdownBase64{X0hlYWRlciAxXw==} &
+  % X0hlYWRlciAyXw== is base64 for "_Header 2_"
+  \QuartoMarkdownBase64{X0hlYWRlciAyXw==} \\
+  % U2VlIEBzZWMtbGF0ZXgtdGFibGVzLg== is base64 for
+  % "See @sec-latex-tables."
+  \QuartoMarkdownBase64{U2VlIEBzZWMtbGF0ZXgtdGFibGVzLg==} &
+  Regular output \\
+\end{tabular}
+```
+~~~
+
+### Colspans, Rowspans
+
+**소스**
+
+~~~
+```{=html}
+<table>
+    <tr>
+        <td colspan="2">I span two columns</td><td>C1</td>
+    </tr>
+    <tr>
+        <td rowspan="2">I span two rows</td><td>B2</td><td>C2</td>
+    </tr>
+    <tr>
+        <td>B3</td><td>C3</td>
+    </tr>
+</table>
+
+```
+~~~
+
+**렌더링**
+
+```{=html}
+<table>
+    <tr>
+        <td colspan="2">I span two columns</td><td>C1</td>
+    </tr>
+    <tr>
+        <td rowspan="2">I span two rows</td><td>B2</td><td>C2</td>
+    </tr>
+    <tr>
+        <td>B3</td><td>C3</td>
+    </tr>
+</table>
+
+```
+
+### 개별 Cell 정렬
+
+-  마크다운은 열별로 정렬할 수 있음(개별 쎌 정렬할 수 없음)
+-  `Rawhtml`을 통해 `text-align`, `vertical-align` CSS 속성을 사용할 수 있음 
+-  Docx 형식은 `text-align`만 지원
+
+**소스**
+
+~~~html
+```{=html}
+<table>
+  <tr>
+    <td><img src="https://placehold.co/600x400/png" alt="Placeholder image"/></td>
+    <td style="vertical-align: top">vertical-align: top</td>
+    <td style="vertical-align: middle">vertical-align: middle</td>
+    <td style="vertical-align: bottom">vertical-align: bottom</td>
+  </tr>
+  <tr>
+    <td style="text-align: left">text-align: left</td>
+  </tr>
+  <tr>
+    <td style="text-align: center">text-align: center</td>
+  </tr>
+  <tr>
+    <td style="text-align: right">text-align: right</td>
+  </tr>
+</table>
+```
+~~~
+
+**렌더링**
+
+```{=html}
+<table>
+  <tr>
+    <td><img src="https://placehold.co/600x400/png" alt="Placeholder image"/></td>
+    <td style="vertical-align: top">vertical-align: top</td>
+    <td style="vertical-align: middle">vertical-align: middle</td>
+    <td style="vertical-align: bottom">vertical-align: bottom</td>
+  </tr>
+  <tr>
+    <td style="text-align: left">text-align: left</td>
+  </tr>
+  <tr>
+    <td style="text-align: center">text-align: center</td>
+  </tr>
+  <tr>
+    <td style="text-align: right">text-align: right</td>
+  </tr>
+</table>
+```
+
+
+### 테이븦 처리 중지
+
+-  문서 레벨 설정
+
+```yml
+---
+format:
+  html:
+    html-table-processing: none
+---
+```
+
+-  코드 청크(knitr, Jupyter, etc.)
+
+~~~
+```{r}
+#| html-table-processing: none
+
+```
+~~~
+
+- 문서의 부분(`div`의 속성)
+
+```md
+::: {html-table-processing="none"}
+
+:::
+```
+
+-  라이브러리
+
+**\<table\>**
+
+```html
+<table data-quarto-disable-processing="true">
+  ...
+</table>
+```
+
+**comment**
+
+```html
+<!--| quarto-html-table-processing: none -->
+
+```

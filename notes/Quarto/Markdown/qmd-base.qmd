@@ -1,0 +1,149 @@
+---
+title: Quarto 마크다운 기초
+date: 2026-12-05
+categories:
+    - markdown
+toc: true
+toc-expand: true
+reference-location: margin
+---
+
+Quarto는 [John Gruber](https://daringfireball.net/projects/markdown/)가 고안한 마크다운에서 확장된 [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown)에 기초함
+
+
+### 문단, 줄바꿈
+
+-  문단~Paragraphs~은 하나 이상의 연속된 행(연속된 행들은 하나의 문단으로 렌더링, newline: soft break)
+-  같은 문단 안에서 줄을 바꾸~Line\ Breaks~려면 둘 이상의 빈칸으로 끝나거나 `\ + newline` 필요(hard break)
+
+
+### 제목 Headings
+
+-  ATX 타입: 단계를 표현하는 1 ~ 6개의 해시(`#`)문자 (제목 뒤의 임의 갯수 해시는 옵션)
+
+::: {.list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+- - ``` # Heading1 ```
+  - # Heading1
+
+- - ``` ## Heading2 ```
+  - ## Heading2
+
+- - ``` ### Heading3 ```
+  - ### Heading3
+
+- - ``` #### Heading4 ```
+  - #### Heading4
+
+- - ``` ##### Heading5 ```
+  - ##### Heading5
+
+- - ``` ###### Heading6 ```
+  - ###### Heading6
+
+:::
+
+-  Setext 타입: 임의 숫자의 `=`(1단계) 과 `-`(2단계)로 밑줄
+
+::: {.list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+- - ```
+    Level-one Heading
+    =================
+    ```
+  - Level-one Heading
+    =================
+
+- - ```
+    Level-two Heading
+    -----------------
+    ```
+  - Level-two Heading
+    -----------------
+
+:::
+
+
+### 텍스트 서식(Formatting)
+
+::: {#format-text .list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+
+- - 기울임체, 굵은체, 굵은기울임체
+    ```
+    *Italic*,
+    **Bold**,
+    ***BoldItalic***
+    ```
+
+  - \
+    *Italic*,\
+    **Bold**,\
+    ***Bold Italic***
+
+
+- - 윗첨자, 아래첨자
+    ```
+    x^2^, H~2~O, P~seoul\ 74~
+    ```
+
+  - \
+    x^2^, H~2~O, P~seoul\ 74~[^1]
+
+
+- - 취소선
+    ```
+    ~~strikethrough~~
+    ```
+
+  - \
+    ~~strikethough~~
+
+
+- - (코드)블록
+    ```
+    `vermatim code`
+    ```
+
+  - \
+    `vermatim code`
+
+
+- - 밑줄
+    ```
+    [Underline]{.underline}
+    ```
+
+  - \
+    [Underline]{.underline}
+
+
+- - 작은대문자
+    ```
+    [SmallCapitals]{.smallcaps}
+    ```
+
+  - \
+    [SmallCapitals]{.smallcaps}
+
+
+- - 형광펜(하이라이트)
+    ```
+    [Highlight]{.mark}
+    ```
+
+  - \
+    [Highlight]{.mark}
+
+:::
+
+[^1]: 빈칸은 Escape(`\`) 해야 함

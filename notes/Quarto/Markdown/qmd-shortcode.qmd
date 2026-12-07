@@ -1,0 +1,178 @@
+---
+title: Quarto 마크다운 숏코드
+date: 2026-12-07
+categories:
+    - markdown
+    - shortcode
+toc: true
+toc-expand: true
+toc-depth: 4
+reference-location: margin
+---
+
+### 기본 설정 숏코드
+
+[사전에 정의된 내용을 생성]{.mark}하는 마크다운 지시자
+
+::: {#tbl-shortcodes .list-table aligns="l,l,l"}
+
+- - 숏코드
+  - 표시 내용
+  - 예시
+
+- - version
+  - Quarto 버전
+  - \{\{\< version \>\}\}
+
+- - var
+  - `_variables.yml` 파일에 정의된 값
+  - \{\{\< var engine.knitr \>\}\}
+
+- - meta
+  - 문서 메타데이터 값
+  - \{\{\< meta field \>\}\}\
+    \{\{\< meta field.sub-keys \>\}\}\
+    \{\{\< meta array.index \>\}\}\
+    \{\{\< meta field\\\\.withdots \>\}\}
+
+- - env
+  - 시스템 환경변수
+  - \{\{\< env HOME \>\}\}
+
+- - pagebreak
+  - 페이지 나누기 삽입
+  - \{\{\< pagebreak \>\}\}
+
+- - kbd
+  - 키보드 단축키 삽입(모든 시스템, 시스템 별)
+  - \{\{\< kbd Ctrl-C \>\}\}\
+    \{\{\< kbd mac=Shift-Command-O win=Shift-Control-O linux=Shift-Ctrl-L \>\}\}
+
+- - video
+  - 동영상 삽입(mp4, YouTube, Vimeo, Brightcove)
+  - \{\{\< video url \>\}\}
+
+- - include
+  - 파일(마크다운, 실행 코드 있는 .qmd) 내용 재사용, 파일명 앞에 `_`사용
+  - \{\{\< include _contents.qmd \>\}\}\
+    \{\{\< include _demo.R \>\}\}
+
+- - embed
+  - 파일(.qmd, .ipynb)의 출력 내용 삽입
+  - \{\{\< embed file.qmd#fig-scatter \>\}\}
+
+- - placeholder
+  - 자리 표시자 생성(기본 크기 width, height 100)
+  - \{\{\< placeholder \>\}\}\
+    \{\{\< placeholder width \>\}\}\
+    \{\{\< placeholder width height \>\}\}\
+    \{\{\< placeholder format="svg" \>\}\}\
+    \{\{\< placeholder width height format="svg" \>\}\}
+
+- - lipsum
+  - "Lorem Ipsum" 문단 삽입
+  - \{\{\< lipsum \>\}\}\
+    \{\{\< lipsum nparas \>\}\}\
+    \{\{\< lipsum start-end \>\}\}\
+    \{\{\< lipsum 2 random=true \>\}\}
+
+- - contents
+  - `label` 지정된 내용을 문서의 다른 곳에서 사용
+  - \{\{\< contents a-plot \>\}\}\
+
+:::
+
+
+### video
+
+#### url 추가 속성
+
+    url(.mp4, YouTube, Vimeo, Brightcove)에 다음 옵션 추가
+
+-  가로, 세로 비율(기본값 `16x9`, `1x1`, `4x3`, `21x9`)
+
+    \{\{\< video url aspect-ratio="4x3" \>\}\}
+
+-  넓이, 높이 비율(동영상 제어할 수 없음)
+
+    \{\{\< video url width="250" height="175" \>\}\}
+
+-  시작 시간(처음부터 경과한 초단위 시간)
+
+    \{\{\< video url start="10" \>\}\}
+
+-  프레임 제목(비디오 `<iframe>`에 속성 `title` 추가)
+
+    \{\{\< video url title="Title of video clip" \>\}\}
+
+-  접근 라벨: 스크린 리더가 접근할 수 있는 라벨(기본값 "Video Player") 
+
+    \{\{\< video url aria-label="more descriptive label than 'video player'" \>\}\}
+
+#### Revealjs 프리젠테이션
+
+-  슬라이드 내용으로 삽입
+
+    **타이틀 없음**
+
+    \{\{\< video url width="100%" height="100%" \>\}\}
+
+    **타이틀 있음**
+
+    ~~~
+    ### video title
+    ~~~
+
+    \{\{\< video url width="100%" height="90%[^1]" \>\}\}
+
+[^1]: 타이틀이 차지하는 높이 10% 반영
+
+-  전체 슬라이드 배경
+
+    ```
+    ## {background-video="url" background-video-loop="true"}
+    ```
+
+    **속성**
+
+
+::: {#tbl-attributes .list-table}
+
+- - 속성
+  - 기본값
+  - 설명
+
+- - background-video
+  - 
+  - 동영상 소스(단일 혹은 콤마로 구분된 소스 리스트)
+
+- - background-video-loop
+  - false
+  - 반복 재생 여부
+
+- - background-video-muted
+  - false
+  - 소리 묵음 여부
+
+- - background-size
+  - cover
+  - cover: 전체, contain: 레터박싱
+
+- - background-opacity
+  - 1   
+  - 투명도(0 ~ 1, 0: 투명, 1: 불투명)
+
+:::
+
+
+#### 상호 참조
+
+-  그림 등에 적용하는 것과 같은 방식으로 `div` 문법 적용
+
+    ```
+    ::: {#fig-refs}
+    {{< video url >}}
+    The video "Title: Video Clip Title"
+    :::
+    In @fig-refs...
+    ```
