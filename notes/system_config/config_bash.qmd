@@ -16,7 +16,7 @@ bash 설정 파일에 대해 요약하고 사용자 설정 예시
 ## 셸의 종류
 
 -  로그인 셸(ligin shell): 로그인 할 때 자동으로 실행되는 bash
--  대회형 셸(interactive shell): 로그인 후 터미널에서 별도로 실행한 bash
+-  대화형 셸(interactive shell): 로그인 후 터미널에서 별도로 실행한 bash
 
 :::
 

@@ -1,0 +1,228 @@
+---
+title: Callout Blocks
+date: 2026-12-10
+categories:
+    - markdown
+    - callout
+toc: true
+toc-expand: true
+toc-depth: 4
+reference-location: margin
+---
+
+Quarto Callout Block 종류 및 문법
+
+### Callout block 타입
+
+::: {.list-table}
+
+- - 타입
+  - 접두어
+  - 렌더링 결과
+
+- - note
+  - `#nte-`
+  - ::: {.callout-note}
+    :::
+
+- - warning
+  - `#wrn-`
+  - ::: {.callout-warning}
+    :::
+
+- - important
+  - `#imp-`
+  - ::: {.callout-important}
+    :::
+
+- - tip
+  - `#tip-`
+  - ::: {.callout-tip}
+    :::
+
+- - caution
+  - `#cau-`
+  - ::: {.callout-caution}
+    :::
+
+:::
+
+
+### 문법
+
+```md
+::: {#id .callout-type title="title" options="option"}
+:::
+```
+
+#### 제목 title
+
+-  callout block에 머리글사용
+-  `title` 속성 사용
+
+::: {.list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+- - ```md
+    ::: {.callout-note}
+    ## bash 예약어
+    :::
+    ```
+  - ::: {.callout-note}
+    ## bash 예약어
+    :::
+
+- - ```md
+    ::: {.callout-tip title="콜아웃 예시"}
+    :::
+    ```
+  - ::: {.callout-tip title="콜아웃 예시"}
+    :::
+
+:::
+
+
+#### 접기/펼치기 collapse
+
+이 옵션을 설정하면 콜아웃 블록을 접거나 펼 수 있음
+
+::: {.list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+- - ```md
+    ::: {.callout-important collapse="false"}
+    ## 옵션 collapse
+    -  ture: 접힌 상태로 시작
+    -  false: 펼친 상태로 시작
+    :::
+    ```
+  - ::: {.callout-important collapse="false"}
+    ## 옵션 collapse
+    -  ture: 접힌 상태로 시작
+    -  false: 펼친 상태로 시작
+    :::
+
+:::
+
+
+#### 모양 apperarance
+
+-  default: 해더 색상 및 아이콘 적용
+-  simple: 헤더 색상 적용되지 않음
+-  minimal: 경계만 적용
+
+::: {.list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+- - ```md
+    ::: {.callout-tip appearance="default"}
+    default
+    :::
+    ```
+  - ::: {.callout-tip appearance="default"}
+    default
+    :::
+
+- - ```md
+    ::: {.callout-tip appearance="simple"}
+    simple
+    :::
+    ```
+  - ::: {.callout-tip appearance="simple"}
+    simple
+    :::
+
+- - ```md
+    ::: {.callout-tip appearance="mimimal"}
+    minimal
+    :::
+    ```
+  - ::: {.callout-tip appearance="minimal"}
+    minimal
+    :::
+
+:::
+
+○ `callout-appearance` 옵션을 문서나 프로젝트 레벨에서 설정할 수 있음
+
+#### 아이콘 icons
+
+-  `icon` 속성 사용 (true, false)
+
+
+::: {.list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+- - ```md
+    ::: {.callout-warning icon="false"}
+    no icon
+    :::
+    ```
+  - ::: {.callout-warning icon="false"}
+    no icon
+    :::
+
+:::
+
+-  `callout-icon` 옵션을 문서나 프로젝트 레벨에서 설정할 수 있음
+
+
+#### 상호참조 crossreference
+
+-  `ID` 속성에 정해진 접두어 사용
+-  `@ID` 로 참조
+
+
+::: {.list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+- - ```md
+    ::: {#tip-sample .callout-tip}
+    ## 상호 참조 샘플
+    
+    접두어 `#prefix-`를 사용한 `ID`를 지정하고,\
+    문서에서는 `@ID`를 써서 참조함
+    :::
+
+    세부 내용은 @tip-sample 참조
+    ```
+  - ::: {#tip-sample .callout-tip}
+    ## 상호 참조 샘플
+    
+    접두어 `#prefix-`를 사용한 `ID`를 지정하고,\
+    문서에서는 `@ID`를 써서 참조함
+    :::
+
+    세부 내용은 @tip-sample 참조
+
+:::
+
+
+
+
+
+#### 언어 사용자화
+
+-  `language` 아래 `cressref-{nte|tip|wrn|imp|cau}-prefix` 옵션 지정
+
+```yml
+---
+lang: en
+language:
+  crossref-nte-prefix: "Note"
+  crossref-tip-prefix: "Tip"
+  crossref-wrn-prefix: "Warning"
+  crossref-imp-prefix: "Important"
+  crossref-cau-prefix: "Caution"
+---
+```
