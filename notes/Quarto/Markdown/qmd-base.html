@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Quarto 마크다운 기초 – Wintree’s</title>
+<title>Basics – Wintree’s</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,6 +22,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -278,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">종합장</li><li class="breadcrumb-item"><a href="../../../notes/Quarto/intro.html">Quarto</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/callout.html">Markdown</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/qmd-base.html">Quarto 마크다운 기초</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">종합장</li><li class="breadcrumb-item"><a href="../../../notes/Quarto/intro.html">Quarto</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/callout.html">Markdown</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/qmd-base.html">Basics</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -354,20 +389,26 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../../notes/Quarto/Markdown/links-lists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Links and Lists</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../../notes/Quarto/Markdown/qmd-base.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Quarto 마크다운 기초</span></a>
+ <span class="menu-text">Basics</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../notes/Quarto/Markdown/qmd-shortcode.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quarto 마크다운 숏코드</span></a>
+ <span class="menu-text">Shortcodes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../notes/Quarto/Markdown/qmd-table.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quarto 마크다운 표</span></a>
+ <span class="menu-text">Table</span></a>
   </div>
 </li>
       </ul>
@@ -389,6 +430,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#문단-줄바꿈" id="toc-문단-줄바꿈" class="nav-link active" data-scroll-target="#문단-줄바꿈">문단, 줄바꿈</a></li>
   <li><a href="#제목-headings" id="toc-제목-headings" class="nav-link" data-scroll-target="#제목-headings">제목 Headings</a></li>
   <li><a href="#텍스트-서식formatting" id="toc-텍스트-서식formatting" class="nav-link" data-scroll-target="#텍스트-서식formatting">텍스트 서식(Formatting)</a></li>
+  <li><a href="#인용-블록" id="toc-인용-블록" class="nav-link" data-scroll-target="#인용-블록">인용 블록</a></li>
   </ul>
 </nav>
     </div>
@@ -396,9 +438,9 @@ ul.task-list li input[type="checkbox"] {
 <main class="content page-columns page-full" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">종합장</li><li class="breadcrumb-item"><a href="../../../notes/Quarto/intro.html">Quarto</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/callout.html">Markdown</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/qmd-base.html">Quarto 마크다운 기초</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">종합장</li><li class="breadcrumb-item"><a href="../../../notes/Quarto/intro.html">Quarto</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/callout.html">Markdown</a></li><li class="breadcrumb-item"><a href="../../../notes/Quarto/Markdown/qmd-base.html">Basics</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Quarto 마크다운 기초</h1>
+<h1 class="title">Basics</h1>
   <div class="quarto-categories">
     <div class="quarto-category">markdown</div>
   </div>
@@ -553,9 +595,55 @@ x<sup>2</sup>, H<sub>2</sub>O, P<sub>seoul&nbsp;74</sub><a href="#fn1" class="fo
 </tr>
 </tbody>
 </table>
-
-
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;빈칸은 Escape(<code>\</code>) 해야 함</p></div></div></section>
+<section id="인용-블록" class="level3">
+<h3 class="anchored" data-anchor-id="인용-블록">인용 블록</h3>
+<ul>
+<li>오른쪽 꺽쇠괄호(<code>&gt;</code>) 뒤에 문단 (자동 줄바꿈 앞에 기호 사용은 옵션)</li>
+<li>중첩하여 사용할 수 있고 다른 마크다운 요소들(제목, 목록 등)을 포함할 수 있음</li>
+<li>기호(<code>&gt;</code>) 바로 뒤의 빈 칸은 기호의 일부로 간주됨</li>
+<li>인용블록 앞에 빈 줄(문서 처음 제외) 필요</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>마크다운 소스</th>
+<th>렌더링 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; 인용 블록: 문단</span></span></code></pre></div><button title="클립보드 복사" class="code-copy-button"><i class="bi"></i></button></div></td>
+<td><blockquote class="blockquote">
+<p>인용 블록: 문단</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<p><strong>다른 블록</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>::: {.classname}</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>Div</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="클립보드 복사" class="code-copy-button"><i class="bi"></i></button></div></td>
+<td><div class="classname">
+<p>Div</p>
+</div></td>
+</tr>
+<tr class="even">
+<td><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> line Block</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>   빈 칸 및 줄바꿈은</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>   유지됨</span></code></pre></div><button title="클립보드 복사" class="code-copy-button"><i class="bi"></i></button></div></td>
+<td><div class="line-block">line Block<br>
+&nbsp;&nbsp;빈 칸 및 줄바꿈은<br>
+&nbsp;&nbsp;유지됨</div></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
 
 
 </main> <!-- /main -->
