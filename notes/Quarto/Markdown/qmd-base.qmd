@@ -1,5 +1,5 @@
 ---
-title: Quarto 마크다운 기초
+title: Basics
 date: 2026-12-02
 categories:
     - markdown
@@ -147,3 +147,48 @@ Quarto는 [John Gruber](https://daringfireball.net/projects/markdown/)가 고안
 :::
 
 [^1]: 빈칸은 Escape(`\`) 해야 함
+
+### 인용 블록
+
+-  오른쪽 꺽쇠괄호(`>`) 뒤에 문단 (자동 줄바꿈 앞에 기호 사용은 옵션)
+-  중첩하여 사용할 수 있고 다른 마크다운 요소들(제목, 목록 등)을 포함할 수 있음
+-  기호(`>`) 바로 뒤의 빈 칸은 기호의 일부로 간주됨
+-  인용블록 앞에 빈 줄(문서 처음 제외) 필요
+
+
+::: {.list-table}
+
+- - 마크다운 소스
+  - 렌더링 결과
+
+- - ```md
+    > 인용 블록: 문단
+    ```
+  - 
+    > 인용 블록: 문단
+
+:::
+
+**다른 블록**
+
+::: {.list-table header-rows=0}
+
+- - ```md
+    ::: {.classname}
+    Div
+    :::
+    ```
+  - ::: {.classname}
+    Div
+    :::
+
+- - ```md
+    | line Block
+    |   빈 칸 및 줄바꿈은
+    |   유지됨
+    ```
+  - | line Block
+    |   빈 칸 및 줄바꿈은
+    |   유지됨
+
+:::

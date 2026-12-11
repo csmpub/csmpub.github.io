@@ -1,0 +1,213 @@
+---
+title: Links and Lists
+date: 2026-12-11
+categories:
+    - markdown
+    - link
+    - list
+toc: true
+toc-expand: true
+toc-depth: 4
+reference-location: margin
+---
+
+Quarto 마크다운 링크, 리스트
+
+### 링크 Links
+
+#### 문법
+
+\
+-  링크
+
+| 형식 | 예시 |
+| ---- | ---------- |
+| `<url>` | `<https://quarto.org>` |
+| `[text](url)` | `[Quarto](https://quarto.org)` |
+| `[text](path/to/source)` | `[Markdown Basics](./markdown-basics.qmd)` |
+| `[text](path/to/source#anchor)` | `[Markdown Basics - Links & Images](./markdown-basics.qmd#links-images)` |
+
+\
+-  이미지
+
+| 형식 | 예시 |
+| ---- | ---------- |
+| `![caption](img)` | `![Caption](elephant.png)` |
+| `![caption](img){fig-alt="text"}` | `![Caption](elephant.png){fig-alt="Elephant drawing."}` |
+| `[![caption](img)](url)` | `[![Caption](elephant.png)](https://quarto.org)` |
+| `[![caption](img "alt-text")](url)` | `[![Caption](elephant.png "An elephant")](https://quarto.org)` |
+
+### 리스트 Lists
+
+#### 순서 없는 리스트
+
+
+::: {.list-table}
+
+- - ```md
+    * unordered list
+      + sub-item 1
+      + sub-item 2
+        - sub-sub-item 1
+    ```
+
+  - * unordered list
+      + sub-item 1
+      + sub-item 2
+        - sub-sub-item 1
+
+:::
+
+\
+
+#### 순서 있는 리스트
+
+::: {.list-table header-rows=0}
+
+- - ```md
+    1. 1단계 항목 1
+    2. 항목 2
+       i) 2단계 항목 1
+          A.  3단계 항목 1
+    ```
+
+  - 1. 1단계 항목 1
+    2. 항목 2
+       i) 2단계 항목 1
+          A.  3단계 항목 1
+
+- - ~~~md
+    1. 항목 1
+    2. 항목 2
+
+       ```r
+       plot(cars)
+       ```
+
+       A.  서브 항목 1
+    ~~~
+
+  - 1. 항목 1
+    2. 항목 2
+
+       ```r
+       plot(cars)
+       ```
+
+       A.  서브 항목 1
+
+:::
+
+\
+
+#### 기타 리스트
+
+----
+
+-  여러 줄에 걸침
+
+::: {.list-table header-rows=0}
+
+- - ```md
+    *    항목
+
+         4칸 들여씀
+    ```
+
+  - *   항목
+    
+        4칸 들여씀
+
+:::
+
+-  중간에 다른 내용 있음
+
+::: {.list-table header-rows=0}
+
+- - ```md
+    (@)  리스트 중간에
+
+    다른 내용 있을 때
+
+    (@)  번호 연결되게 함
+    ```
+
+  - (@)  리스트 중간에
+
+    다른 내용 있을 때
+
+    (@)  번호 연결되게 함
+
+:::
+
+-  개별 리스트
+
+::: {.list-table header-rows=0}
+
+- - ```md
+    ::: {}
+    1. 리스트
+    :::
+
+    ::: {}
+    1. 다른 리스트
+    :::
+    ```
+
+  - ::: {}
+    1. 리스트
+    :::
+
+    ::: {}
+    1. 다른 리스트
+    :::
+
+:::
+
+-  체크리스트
+
+::: {.list-table header-rows=0}
+
+- - ```md
+    - [ ] 미완료 1
+    - [x] 완료 2
+    ```
+
+  - - [ ] 미완료 1
+    - [x] 완료 2
+
+:::
+
+-  용어정의
+
+::: {.list-table header-rows=0}
+
+- - ```md
+    용어
+    : 이 용어의 정의
+    ```
+
+  - 용어
+    : 이 용어의 정의
+
+- - ```md
+    ::: {.definition-list}
+    * `타임스탬프`
+      - 실행 요청이 되었을 때의
+        시간 기록값을 가짐.
+      - 데이터형: 문자열
+    * `id`
+      - 중복되지 않는 식별자.
+    :::
+    ```
+
+  - ::: {.definition-list}
+    * `타임스탬프`
+      - 실행 요청이 되었을 때의
+        시간 기록값을 가짐.
+      - 데이터형: 문자열
+    * `id`
+      - 중복되지 않는 식별자.
+    :::
+
+:::

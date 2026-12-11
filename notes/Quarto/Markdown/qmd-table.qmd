@@ -1,5 +1,5 @@
 ---
-title: Quarto 마크다운 표
+title: Table
 date: 2026-12-05
 categories:
   - markdown
@@ -378,7 +378,7 @@ Table Caption
 
 -  `html` `RawBlock`노드에서 html 테이블을 처리할 수 있음
 
-~~~
+~~~html
 ```{=html}
 <table>
   <caption>Table Caption</caption>
@@ -403,7 +403,7 @@ Table Caption
 -  `span` 또는 `div` 노드의 데이터 속성 `qmd` 또는 `qmd-base64` 사용
 -  `span`, `div` 노드는 데이블 헤더, 푸터, 칸, 제목 어디에든 올 수 있음
 
-~~~
+~~~html
 ## HTML Tables Example {#sec-html-tables}
 
 ```{=html}
@@ -429,7 +429,7 @@ Table Caption
 
 -  `\QuartoMarkdownBase64{<<base64-encoded-conytent>>}` 사용
 
-~~~
+~~~latex
 ## LaTeX Tables Example {#sec-latex-tables}
 
 ```{=latex}
@@ -450,7 +450,7 @@ Table Caption
 
 **소스**
 
-~~~
+~~~html
 ```{=html}
 <table>
     <tr>
@@ -481,7 +481,6 @@ Table Caption
         <td>B3</td><td>C3</td>
     </tr>
 </table>
-
 ```
 
 ### 개별 Cell 정렬
