@@ -165,7 +165,7 @@
     "href": "index.html",
     "title": "How to …",
     "section": "",
-    "text": "이런 저런 주제들의 요약\n\n\n\n\n\n\n   \n    \n    \n      정렬\n      기본\n      \n        제목\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n제목\n\n\n\n요약\n\n\n\n\n\n\n\n\n국가기본도 경계\n\n\n\n\n\n\n\n\n\nLinks and Lists\n\n\n\n\n\n\n\n\n\nCallout Blocks\n\n\n\n\n\n\n\n\n\nShortcodes\n\n\n\n\n\n\n\n\n\nTable\n\n\n\n\n\n\n\n\n\nBash 설정\n\n\n\n\n\n\n\n\n\nBasics\n\n\n\n\n\n\n\n\n\nSurface Go 1세대 활용\n\n\n\n\n\n\n\n\n\n일치 없음"
+    "text": "이런 저런 주제들의 요약\n\n\n\n\n\n\n   \n    \n    \n      정렬\n      기본\n      \n        제목\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n제목\n\n\n\n요약\n\n\n\n\n\n\n\n\n국가기본도 경계\n\n\n\n\n\n\n\n\n\nLinks and Lists\n\n\n\n\n\n\n\n\n\nCallout Blocks\n\n\n\n\n\n\n\n\n\nShortcodes\n\n\n\n\n\n\n\n\n\nMarkdown Table\n\n\n\n\n\n\n\n\n\nBash 설정\n\n\n\n\n\n\n\n\n\nMarkdown Basics\n\n\n\n\n\n\n\n\n\nSurface Go 1세대 활용\n\n\n\n\n\n\n\n\n\n일치 없음"
   },
   {
     "objectID": "notes/system_config/config_bash.html",
@@ -220,7 +220,7 @@
     "href": "notes/gis.html",
     "title": "국가기본도 경계",
     "section": "",
-    "text": "V-World(디지털트윈국토) 제공 시도, 시군구, 읍면동 경계도",
+    "text": "V-World(디지털트윈국토) shx 사용한 시도, 시군구, 읍면동 경계도",
     "crumbs": [
       "종합장",
       "국가기본도 경계"
@@ -263,79 +263,79 @@
   {
     "objectID": "notes/Quarto/Markdown/qmd-base.html",
     "href": "notes/Quarto/Markdown/qmd-base.html",
-    "title": "Basics",
+    "title": "Markdown Basics",
     "section": "",
     "text": "Quarto Markdown 기본 문법\nQuarto는 John Gruber가 고안한 마크다운에서 확장된 Pandoc Markdown에 기초함\n\n문단, 줄바꿈\n\n문단Paragraphs은 하나 이상의 연속된 행(연속된 행들은 하나의 문단으로 렌더링, newline: soft break)\n같은 문단 안에서 줄을 바꾸Line Breaks려면 둘 이상의 빈칸으로 끝나거나 \\ + newline 필요(hard break)\n\n\n\n제목 Headings\n\nATX 타입: 단계를 표현하는 1 ~ 6개의 해시(#)문자 (제목 뒤의 임의 갯수 해시는 옵션)\n\n\n\n\n마크다운 소스\n렌더링 결과\n\n\n\n\n# Heading1\nHeading1\n\n\n## Heading2\nHeading2\n\n\n### Heading3\nHeading3\n\n\n#### Heading4\nHeading4\n\n\n##### Heading5\nHeading5\n\n\n###### Heading6\nHeading6\n\n\n\n\nSetext 타입: 임의 숫자의 =(1단계) 과 -(2단계)로 밑줄\n\n\n\n\n마크다운 소스\n렌더링 결과\n\n\n\n\nLevel-one Heading\n=================\nLevel-one Heading\n\n\nLevel-two Heading\n-----------------\nLevel-two Heading\n\n\n\n\n\n텍스트 서식(Formatting)\n\n\n\n마크다운 소스\n렌더링 결과\n\n\n\n\n기울임체, 굵은체, 굵은기울임체\n*Italic*,\n**Bold**,\n***BoldItalic***\n\nItalic,\nBold,\nBold Italic\n\n\n윗첨자, 아래첨자\nx^2^, H~2~O, P~seoul\\ 74~\n\nx2, H2O, Pseoul 741\n\n\n취소선\n~~strikethrough~~\n\nstrikethough\n\n\n(코드)블록\n`vermatim code`\n\nvermatim code\n\n\n밑줄\n[Underline]{.underline}\n\nUnderline\n\n\n작은대문자\n[SmallCapitals]{.smallcaps}\n\nSmallCapitals\n\n\n형광펜(하이라이트)\n[Highlight]{.mark}\n\nHighlight\n\n\n\n1 빈칸은 Escape(\\) 해야 함\n\n인용 블록\n\n오른쪽 꺽쇠괄호(&gt;) 뒤에 문단 (자동 줄바꿈 앞에 기호 사용은 옵션)\n중첩하여 사용할 수 있고 다른 마크다운 요소들(제목, 목록 등)을 포함할 수 있음\n기호(&gt;) 바로 뒤의 빈 칸은 기호의 일부로 간주됨\n인용블록 앞에 빈 줄(문서 처음 제외) 필요\n\n\n\n\n마크다운 소스\n렌더링 결과\n\n\n\n\n&gt; 인용 블록: 문단\n\n인용 블록: 문단\n\n\n\n\n다른 블록\n\n\n\n::: {.classname}\nDiv\n:::\n\nDiv\n\n\n\n| line Block\n|   빈 칸 및 줄바꿈은\n|   유지됨\nline Block\n  빈 칸 및 줄바꿈은\n  유지됨",
     "crumbs": [
       "종합장",
       "Quarto",
       "Markdown",
-      "Basics"
+      "Markdown Basics"
     ]
   },
   {
     "objectID": "notes/Quarto/Markdown/qmd-table.html",
     "href": "notes/Quarto/Markdown/qmd-table.html",
-    "title": "Table",
+    "title": "Markdown Table",
     "section": "",
     "text": "markdown, list, grid, html table 및 사용자 설정 등\nQuarto &gt; Guide &gt; Authoring &gt; Tables",
     "crumbs": [
       "종합장",
       "Quarto",
       "Markdown",
-      "Table"
+      "Markdown Table"
     ]
   },
   {
     "objectID": "notes/Quarto/Markdown/qmd-table.html#markdown-table",
     "href": "notes/Quarto/Markdown/qmd-table.html#markdown-table",
-    "title": "Table",
+    "title": "Markdown Table",
     "section": "Markdown table",
     "text": "Markdown table\n\n형식\n마크다운 소스\n| 기본      | 왼쪽  | 중앙    | 오른쪽  |\n|----------|:-----|:------:|------:|\n| 항목      | 스펙  |   단위  |  45.3 |\n\n: table cation {#tbl-refs \\\n  tbl-colwidths=\"[55, 15, 15, 15]\" \\\n  .bootstrap .class}\n세부 내용은 @tbl-refs 참조.\n렌더링\n\n\n\n표 1: table cation\n\n\n\n\n\n\n\n\n\n\n\n기본\n왼쪽\n중앙\n오른쪽\n\n\n\n\n항목\n스펙\n단위\n45.3\n\n\n\n\n\n\n세부 내용은 표 1 참조.\n\n\n\n\n\n\n힌트사용 가능한 bootstrap class\n\n\n\n“primary”, “secondary”, “success”, “danger”, “warning”, “info”, “light”, “dark”, “striped”, “hover”, “active”, “bordered”, “borderless”, “sm”, “responsive”, “responsive-sm”, “responsive-md”, “responsive-lg”, “responsive-xl”, “responsive-xxl”\n\n\n\n\n문법\n\n맨 앞과 맨 뒤의 |은 생략 가능하며 정렬은 무관함\n셀은 문단이나 리스트 같은 블록 요소를 가질 수 없으며 여러 줄로 확장할 수 없음\n열 너비보다 넓은 행이 있는 경우 테이블은 전체 텍스트 너비를 차지하고 셀 내용은 래핑\n이때 상대 셀 너비는 테이블 헤더와 테이블 본문을 구분하는 줄의 대시 수에 따라 결정\n---|- 인 경우 첫번째 열은 3/4, 두번째 열은 1/4 차지\n컬럼 폭은 표 하부 캡션에 tbl-colwidth=\"[pct1, pct2]\"로 지정하거나 문서 yml에서 설정\n\n---\ntbl-colwidths: [75, 25]\n---\n\n상호 참조하려면 표 하부 캡션에 #tbl-을 포함하고, 참조할 때는 @tbl- 사용\n코드 청크로 생성된 표를 상호참조 할 때는 tbl- 라벨을 포함\n\n#| label: tbl-refs\n#| tbl-cap: table to be referenced\n\n서브 표는 div를 생성하여 구분\n\n마크다운 소스\n::: {#tbl-panel layout-ncol=2}\n\n: 첫번째 작은 표 {#tbl-first}\n\n열11 | 열12 | 열13\n----|---|---\nA | B | C\nD | E | F\n\n: 작은 표 두번째 {#tbl-second}\n\n열21 | 열22 | 열23\n----|---|---\n11 | 15 | 20\n30 | 40 | 50\n\n표 제목\n:::\n\n표 @tbl-first, @tbl-second 참조.\n렌더링\n\n\n\n표 2: 표 제목\n\n\n\n\n\n\n\n(a) 첫번째 작은 표\n\n\n\n\n\n열11\n열12\n열13\n\n\n\n\nA\nB\nC\n\n\nD\nE\nF\n\n\n\n\n\n\n\n\n\n\n\n(b) 작은 표 두번째\n\n\n\n\n\n열21\n열22\n열23\n\n\n\n\n11\n15\n20\n\n\n30\n40\n50\n\n\n\n\n\n\n\n\n\n\n\n표 표 2 (a), 표 2 (b) 참조.\n\n표 제목의 위치는 문서 yml에 지정\n\n---\ntbl-cap-location: top    # bottom, margin\n---\n\n옵션들을 코드 청크에 적용\n\n#| label: tbl-cars\n#| tbl-cap: \"차량 배기량\"\n#| tbl-colwidths: [60,40]\n\nknitr::kable(head(cars))\n\n\n\n\n표 3: 차량 배기량\n\n\n\n\n\n\n\n\n\n\nspeed\ndist\n\n\n\n\n4\n2\n\n\n4\n10\n\n\n7\n4\n\n\n7\n22\n\n\n8\n16\n\n\n9\n10\n\n\n\n\n\n\n\n\n#| label: tbl-sample\n#| tbl-cap: \"서브 표 샘플\"\n#| tbl-subcap: \n#|   - \"BOD\"\n#|   - \"CO2흡수량\"\n#| layout-ncol: 2\n\nlibrary(knitr)\nkable(head(BOD))\nkable(head(CO2))\n\n\n\n표 4: 서브 표 샘플\n\n\n\n\n\n\n\n(a) BOD\n\n\n\n\n\nTime\ndemand\n\n\n\n\n1\n8.3\n\n\n2\n10.3\n\n\n3\n19.0\n\n\n4\n16.0\n\n\n5\n15.6\n\n\n7\n19.8\n\n\n\n\n\n\n\n\n\n\n\n(b) CO2흡수량\n\n\n\n\n\nPlant\nType\nTreatment\nconc\nuptake\n\n\n\n\nQn1\nQuebec\nnonchilled\n95\n16.0\n\n\nQn1\nQuebec\nnonchilled\n175\n30.4\n\n\nQn1\nQuebec\nnonchilled\n250\n34.8\n\n\nQn1\nQuebec\nnonchilled\n350\n37.2\n\n\nQn1\nQuebec\nnonchilled\n500\n35.3\n\n\nQn1\nQuebec\nnonchilled\n675\n39.2\n\n\n\n\n\n\n\n\n\n\n\n\n코드 청크로 생성된 표에 스타일을 적용하지 않으려면 plain 클래스 사용\n\n#| lable: tbl-plain\n#| classes: plain\n\nknitr::kable(head(BOD))\n\n\n\n\n\nTime\ndemand\n\n\n\n\n1\n8.3\n\n\n2\n10.3\n\n\n3\n19.0\n\n\n4\n16.0\n\n\n5\n15.6\n\n\n7\n19.8",
     "crumbs": [
       "종합장",
       "Quarto",
       "Markdown",
-      "Table"
+      "Markdown Table"
     ]
   },
   {
     "objectID": "notes/Quarto/Markdown/qmd-table.html#list-table",
     "href": "notes/Quarto/Markdown/qmd-table.html#list-table",
-    "title": "Table",
+    "title": "Markdown Table",
     "section": "list table",
     "text": "list table\n\n형식\n마크다운 소스\n::: {#tbl-ref .list-table aligns=\"l,r\" header-rows=0 tbl-colwidth=\"[75,25]\"}\nTable Caption\n\n- - header 1\n  - header 2\n\n- - row 1 col 1\n  - row 1 col 2\n\n- - row 2 col 1\n  - row 2 col 2\n\n:::\n렌더링\n\n\n\n표 5: Table Caption\n\n\n\n\n\nheader 1\nheader 2\n\n\nrow 1 col 1\nrow 1 col 2\n\n\nrow 2 col 1\nrow 2 col 2\n\n\n\n\n\n\n\n\n문법\n\n여러 문단이나 코드 블록, 리스트 등 복잡한 콘텐츠 표현에 적합\n\n마크다운소스\n::: {.list-table}\n- - 함수명\n  - 설명\n\n- - `sum()`\n  - 더하기:\n\n    ```r\n    sum(1:10)\n    ```\n\n- - `length()`\n  - 요소의 수 계산:\n\n    - list에 적용 가능\n    - string에 적용 가능\n:::\n렌더링\n\n\n\n함수명\n설명\n\n\n\n\nsum()\n더하기:\nsum(1:10)\n\n\nlength()\n요소의 수 계산:\n\nlist에 적용 가능\nstring에 적용 가능\n\n\n\n\n\n첫번째 줄이 표의 머리글로 쓰임(헤더 없는 표는 header-rows=0 적용)\n컬럼 정렬은 alligns=\"d, l, r, c\" 사용\n컬럼 폭은 tbl-colwidth=\"[pct1, pct2]\" 사용\n표 제목은 div 다음 첫 문단, 상호 참조는 #tbl- 사용\n서브 표는 쎌 속성(Cell Attribute) rowspan, colspan으로 정의\n\n마크다운 소스\n::: {.list-table}\n- - []{colspan=2} 품목\n  - 가격\n\n- - []{rowspan=2} 필기구\n  - 볼펜\n  - 1,800\n\n- - 네임펜\n  - 800\n\n- - []{rowspan=2} 바인더\n  - 클리어파일\n  - 4,000\n\n- - 파일케이스\n  - 5,000\n:::\n렌더링\n\n\n\n 품목\n가격\n\n\n\n\n 필기구\n볼펜\n1,800\n\n\n네임펜\n800\n\n\n 바인더\n클리어파일\n4,000\n\n\n파일케이스\n5,000",
     "crumbs": [
       "종합장",
       "Quarto",
       "Markdown",
-      "Table"
+      "Markdown Table"
     ]
   },
   {
     "objectID": "notes/Quarto/Markdown/qmd-table.html#grid-table",
     "href": "notes/Quarto/Markdown/qmd-table.html#grid-table",
-    "title": "Table",
+    "title": "Markdown Table",
     "section": "Grid table",
     "text": "Grid table\n\n형식\n마크다운 소스\n+------------+------------+--------------------+\n| header1    | header2    | header3            |\n+:===========+:==========:+====================+\n| row1, col1 | row1, col2 | - row1, col3 item1 |\n|            |            | - row1, col3 item2 |\n+------------+------------+--------------------+\n| row1, col1 | row1, col2 | - row1, col3 item1 |\n|            |            | - row1, col3 item2 |\n+------------+------------+--------------------+\n\n: Table Caption\n렌더링\n\nTable Caption\n\n\n\n\n\n\n\nheader1\nheader2\nheader3\n\n\n\n\nrow1, col1\nrow1, col2\n\nrow1, col3 item1\nrow1, col3 item2\n\n\n\nrow1, col1\nrow1, col2\n\nrow1, col3 item1\nrow1, col3 item2\n\n\n\n\n\n\n문법\n\n헤더를 구분하는 라인 +===+===+을 생략하면 헤어 없는 표 생성\n쎌의 내용은 임의의 블록 요소(여러 문단, 코드 블록, 리스트 등)를 포함\n컬럼표시는 반드시 정렬되어야 함\n정렬은 일반 마크다운처럼 :로 표시\n표 제목은 표 아래에 :다음 표시",
     "crumbs": [
       "종합장",
       "Quarto",
       "Markdown",
-      "Table"
+      "Markdown Table"
     ]
   },
   {
     "objectID": "notes/Quarto/Markdown/qmd-table.html#html",
     "href": "notes/Quarto/Markdown/qmd-table.html#html",
-    "title": "Table",
+    "title": "Markdown Table",
     "section": "html",
     "text": "html\n\nhtml RawBlock노드에서 html 테이블을 처리할 수 있음\n\n```{=html}\n&lt;table&gt;\n  &lt;caption&gt;Table Caption&lt;/caption&gt;\n  &lt;thead&gt;\n    &lt;tr&gt;\n      &lt;th&gt;Header 1&lt;/th&gt;\n      &lt;th&gt;Header 2&lt;/th&gt;\n    &lt;/tr&gt;\n  &lt;/thead&gt;\n  &lt;tbody&gt;\n    &lt;tr&gt;\n      &lt;td&gt;&lt;img src=\"url\" alt=\"alt text\" /&gt;&lt;/td&gt;\n      &lt;td&gt;Regular output&lt;/td&gt;\n    &lt;/tr&gt;\n  &lt;/tbody&gt;\n&lt;/table&gt;\n```\n\nHTML Raw Blocks\n\nspan 또는 div 노드의 데이터 속성 qmd 또는 qmd-base64 사용\nspan, div 노드는 데이블 헤더, 푸터, 칸, 제목 어디에든 올 수 있음\n\n## HTML Tables Example {#sec-html-tables}\n\n```{=html}\n&lt;table&gt;\n  &lt;caption&gt;&lt;span data-qmd=\"As described in [Section -@sec-html-tables], Quarto are great.\"&gt;&lt;/span&gt;&lt;/caption&gt;\n  &lt;thead&gt;\n    &lt;tr&gt;\n      &lt;th&gt;&lt;span data-qmd=\"_Header 1_\"&gt;&lt;/span&gt;&lt;/th&gt;\n      &lt;th&gt;&lt;span data-qmd=\"_Header 2_\"&gt;&lt;/span&gt;&lt;/th&gt;\n    &lt;/tr&gt;\n  &lt;/thead&gt;\n  &lt;tbody&gt;\n    &lt;tr&gt;\n      &lt;td&gt;&lt;span data-qmd=\"\"&gt;&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;Regular output&lt;/td&gt;\n    &lt;/tr&gt;\n  &lt;/tbody&gt;\n&lt;/table&gt;\n```\n\n\nLaTex Raw Blocks\n\n\\QuartoMarkdownBase64{&lt;&lt;base64-encoded-conytent&gt;&gt;} 사용\n\n## LaTeX Tables Example {#sec-latex-tables}\n\n```{=latex}\n\\begin{tabular}{ll}\n  % X0hlYWRlciAxXw== is base64 for \"_Header 1_\"\n  \\QuartoMarkdownBase64{X0hlYWRlciAxXw==} &\n  % X0hlYWRlciAyXw== is base64 for \"_Header 2_\"\n  \\QuartoMarkdownBase64{X0hlYWRlciAyXw==} \\\\\n  % U2VlIEBzZWMtbGF0ZXgtdGFibGVzLg== is base64 for\n  % \"See @sec-latex-tables.\"\n  \\QuartoMarkdownBase64{U2VlIEBzZWMtbGF0ZXgtdGFibGVzLg==} &\n  Regular output \\\\\n\\end{tabular}\n```\n\n\nColspans, Rowspans\n소스\n```{=html}\n&lt;table&gt;\n    &lt;tr&gt;\n        &lt;td colspan=\"2\"&gt;I span two columns&lt;/td&gt;&lt;td&gt;C1&lt;/td&gt;\n    &lt;/tr&gt;\n    &lt;tr&gt;\n        &lt;td rowspan=\"2\"&gt;I span two rows&lt;/td&gt;&lt;td&gt;B2&lt;/td&gt;&lt;td&gt;C2&lt;/td&gt;\n    &lt;/tr&gt;\n    &lt;tr&gt;\n        &lt;td&gt;B3&lt;/td&gt;&lt;td&gt;C3&lt;/td&gt;\n    &lt;/tr&gt;\n&lt;/table&gt;\n\n```\n렌더링\n\n\n\nI span two columns\nC1\n\n\nI span two rows\nB2\nC2\n\n\nB3\nC3\n\n\n\n\n\n개별 Cell 정렬\n\n마크다운은 열별로 정렬할 수 있음(개별 쎌 정렬할 수 없음)\nRawhtml을 통해 text-align, vertical-align CSS 속성을 사용할 수 있음\nDocx 형식은 text-align만 지원\n\n소스\n```{=html}\n&lt;table&gt;\n  &lt;tr&gt;\n    &lt;td&gt;&lt;img src=\"https://placehold.co/600x400/png\" alt=\"Placeholder image\"/&gt;&lt;/td&gt;\n    &lt;td style=\"vertical-align: top\"&gt;vertical-align: top&lt;/td&gt;\n    &lt;td style=\"vertical-align: middle\"&gt;vertical-align: middle&lt;/td&gt;\n    &lt;td style=\"vertical-align: bottom\"&gt;vertical-align: bottom&lt;/td&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td style=\"text-align: left\"&gt;text-align: left&lt;/td&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td style=\"text-align: center\"&gt;text-align: center&lt;/td&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td style=\"text-align: right\"&gt;text-align: right&lt;/td&gt;\n  &lt;/tr&gt;\n&lt;/table&gt;\n```\n렌더링\n\n\n\n\nvertical-align: top\nvertical-align: middle\nvertical-align: bottom\n\n\ntext-align: left\n\n\n\n\n\ntext-align: center\n\n\n\n\n\ntext-align: right\n\n\n\n\n\n\n\n\n테이븦 처리 중지\n\n문서 레벨 설정\n\n---\nformat:\n  html:\n    html-table-processing: none\n---\n\n코드 청크(knitr, Jupyter, etc.)\n\n\n::: {.cell}\n\n:::\n\n\n문서의 부분(div의 속성)\n\n::: {html-table-processing=\"none\"}\n\n:::\n\n라이브러리\n\n&lt;table&gt;\n&lt;table data-quarto-disable-processing=\"true\"&gt;\n  ...\n&lt;/table&gt;\ncomment\n&lt;!--| quarto-html-table-processing: none --&gt;",
     "crumbs": [
       "종합장",
       "Quarto",
       "Markdown",
-      "Table"
+      "Markdown Table"
     ]
   }
 ]
