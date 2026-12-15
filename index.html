@@ -84,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
+      valueNames: ['listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
       searchColumns: ["listing-date","listing-title","listing-author"],
     };
@@ -486,12 +486,6 @@ window.Quarto = {
     <select id="listing-listing-sort" class="form-select" aria-label="정렬" onchange="window['quarto-listings']['listing-listing'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
       <option value="" disabled="" selected="" hidden="">정렬</option>
       <option value="index" data-direction="asc">기본</option>
-      <option value="listing-date-sort" data-direction="asc">
-        날짜 - 오름차순
-      </option>
-      <option value="listing-date-sort" data-direction="desc">
-        날짜 - 내림차순
-      </option>
       <option value="listing-title-sort" data-direction="asc">
         제목
       </option>
@@ -507,10 +501,6 @@ window.Quarto = {
 <tr>
 
 <th>
-<a class="sort" data-sort="listing-date-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">날짜</a>
-</th>
-
-<th>
 <a class="sort" data-sort="listing-title-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">제목</a>
 </th>
 
@@ -524,9 +514,6 @@ window.Quarto = {
 
 <tr data-index="0" data-categories="bWFya2Rvd24lMkNsaW5rJTJDbGlzdA==" data-listing-date-sort="1796914800000" data-listing-file-modified-sort="1796990493070" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="681" data-listing-title-sort="Links and Lists" data-listing-filename-sort="links-lists.qmd">
 <td>
-<span class="listing-date">26.12.11</span>
-</td>
-<td>
 <a href="./notes/Quarto/Markdown/links-lists.html" class="title listing-title">Links and Lists</a>
 </td>
 <td>
@@ -536,9 +523,6 @@ window.Quarto = {
 </tr>
 
 <tr data-index="1" data-categories="bWFya2Rvd24lMkNjYWxsb3V0" data-listing-date-sort="1796828400000" data-listing-file-modified-sort="1796987033693" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="586" data-listing-title-sort="Callout Blocks" data-listing-filename-sort="callout.qmd">
-<td>
-<span class="listing-date">26.12.10</span>
-</td>
 <td>
 <a href="./notes/Quarto/Markdown/callout.html" class="title listing-title">Callout Blocks</a>
 </td>
@@ -550,9 +534,6 @@ window.Quarto = {
 
 <tr data-index="2" data-categories="bWFya2Rvd24lMkNzaG9ydGNvZGU=" data-listing-date-sort="1796569200000" data-listing-file-modified-sort="1796990608200" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="582" data-listing-title-sort="Shortcodes" data-listing-filename-sort="qmd-shortcode.qmd">
 <td>
-<span class="listing-date">26.12.07</span>
-</td>
-<td>
 <a href="./notes/Quarto/Markdown/qmd-shortcode.html" class="title listing-title">Shortcodes</a>
 </td>
 <td>
@@ -562,9 +543,6 @@ window.Quarto = {
 </tr>
 
 <tr data-index="3" data-categories="bWFya2Rvd24lMkN0YWJsZQ==" data-listing-date-sort="1796396400000" data-listing-file-modified-sort="1796990621954" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1504" data-listing-title-sort="Table" data-listing-filename-sort="qmd-table.qmd">
-<td>
-<span class="listing-date">26.12.05</span>
-</td>
 <td>
 <a href="./notes/Quarto/Markdown/qmd-table.html" class="title listing-title">Table</a>
 </td>
@@ -576,9 +554,6 @@ window.Quarto = {
 
 <tr data-index="4" data-categories="YmFzaCUyQ2NvbmZpZw==" data-listing-date-sort="1796223600000" data-listing-file-modified-sort="1796885052841" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="561" data-listing-title-sort="Bash 설정" data-listing-filename-sort="config_bash.qmd">
 <td>
-<span class="listing-date">26.12.03</span>
-</td>
-<td>
 <a href="./notes/system_config/config_bash.html" class="title listing-title">Bash 설정</a>
 </td>
 <td>
@@ -589,9 +564,6 @@ window.Quarto = {
 
 <tr data-index="5" data-categories="bWFya2Rvd24=" data-listing-date-sort="1796137200000" data-listing-file-modified-sort="1796990587366" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="529" data-listing-title-sort="Basics" data-listing-filename-sort="qmd-base.qmd">
 <td>
-<span class="listing-date">26.12.02</span>
-</td>
-<td>
 <a href="./notes/Quarto/Markdown/qmd-base.html" class="title listing-title">Basics</a>
 </td>
 <td>
@@ -601,9 +573,6 @@ window.Quarto = {
 </tr>
 
 <tr data-index="6" data-categories="TGludXglMkNDdXRlZmlzaCUyQ1N1cmZhY2UlMjBHbw==" data-listing-date-sort="1796050800000" data-listing-file-modified-sort="1796651031806" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1233" data-listing-title-sort="Surface Go 1세대 활용" data-listing-filename-sort="SurfaceGo.qmd">
-<td>
-<span class="listing-date">26.12.01</span>
-</td>
 <td>
 <a href="./notes/system_config/SurfaceGo.html" class="title listing-title">Surface Go 1세대 활용</a>
 </td>
