@@ -1,7 +1,11 @@
 project:
   type: website
+  execute-dir: project
   resources:
     - CNAME
+
+execute: 
+  freeze: auto
 
 website:
   title: "Wintree's"

@@ -1,0 +1,61 @@
+---
+title: 국가기본도 경계
+date: 2026-12-15
+categories:
+    - GIS
+    - Seoul
+---
+
+V-World(디지털트윈국토) 제공 시도, 시군구, 읍면동 경계도
+
+## 데이터 소스
+
+**다운로드 하려면 회원가입 필요**
+
+[공간정보 다운로드](https://www.vworld.kr/dtmk/dtmk_ntads_s001.do)
+
+대분류: 국토관리 지역개발
+중분류: 경계
+
+[국가기본도_시도구역경계](https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?searchKeyword=&searchSvcCde=&searchOrganization=&searchBrmCode=&searchTagList=&searchFrm=&pageIndex=1&gidmCd=01&gidsCd=0102&sortType=00&svcCde=MK&dsId=20250121DS00012&listPageIndex=1)
+
+[국가기본도_시군구구역경계](https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?searchKeyword=&searchSvcCde=&searchOrganization=&searchBrmCode=&searchTagList=&searchFrm=&pageIndex=1&gidmCd=01&gidsCd=0102&sortType=00&svcCde=MK&dsId=20250122DS00019&listPageIndex=1)
+
+[국가기본도_읍면동구역경계](https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?searchKeyword=&searchSvcCde=&searchOrganization=&searchBrmCode=&searchTagList=&searchFrm=&pageIndex=1&gidmCd=01&gidsCd=0102&sortType=00&svcCde=MK&dsId=20250121DS00014&listPageIndex=1)
+
+## 서울시 자치구 경계도
+
+```{r}
+#| label: plot-seoul
+#| echo: false
+#| message: false
+library(sf)
+library(dplyr)
+library(ggplot2)
+
+# 서울 데이터 불러오기
+fi_shp <- "GIS/Boundary/ngii_tn_signgu_bndry_11_202607.shx"
+seoul <- st_read(fi_shp, quiet = TRUE, options = "ENCODING=CP949")
+
+# 종로구·중구 강조용 그룹 컬럼 생성
+seoul_plot <- seoul |>
+  # 각 그리드에 자치구 이름 표시된 것 제거위해 폴리곤 병합하고 하이라이트 할 구 컬럼 생성
+  st_make_valid() |>
+  group_by(adzone_nm) |>
+  summarize() |>
+  mutate(highlight = ifelse(adzone_nm %in% c("종로구", "중구"), "강조 구역", "일반 구역"))
+
+# 지도 시각화 (색상 강조 + 자치구 이름 라벨 추가)
+ggplot(data = seoul_plot) +
+  # 폴리곤 채우기 (강조 구역과 일반 구역 색상 분리)
+  geom_sf(aes(fill = highlight), color = "white", size = 0.5) +
+  # 자치구 이름 표시 (각 폴리곤의 중심에 텍스트 배치)
+  geom_sf_text(aes(label = adzone_nm), size = 3, color = "black") +
+  # 강조 색상 수동 지정
+  scale_fill_manual(
+    values = c("강조 구역" = "#FF6B6B", "일반 구역" = "#E9ECEF"),
+    name = "구분"
+  ) +
+  theme_void(base_family = "Apple SD 산돌고딕 Neo") +
+  labs(title = "서울특별시 자치구")
+```

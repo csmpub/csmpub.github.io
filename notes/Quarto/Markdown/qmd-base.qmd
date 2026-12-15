@@ -8,6 +8,8 @@ toc-expand: true
 reference-location: margin
 ---
 
+Quarto Markdown 기본 문법
+
 Quarto는 [John Gruber](https://daringfireball.net/projects/markdown/)가 고안한 마크다운에서 확장된 [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown)에 기초함
 
 
