@@ -6,7 +6,7 @@ categories:
     - Seoul
 ---
 
-V-World(디지털트윈국토) 제공 시도, 시군구, 읍면동 경계도
+V-World(디지털트윈국토) shx 사용한 시도, 시군구, 읍면동 경계도
 
 ## 데이터 소스
 
@@ -34,8 +34,8 @@ library(dplyr)
 library(ggplot2)
 
 # 서울 데이터 불러오기
-fi_shp <- "GIS/Boundary/ngii_tn_signgu_bndry_11_202607.shx"
-seoul <- st_read(fi_shp, quiet = TRUE, options = "ENCODING=CP949")
+fi_shx <- "GIS/Boundary/ngii_tn_signgu_bndry_11_202607.shx"
+seoul <- st_read(fi_shx, quiet = TRUE, options = "ENCODING=CP949")
 
 # 종로구·중구 강조용 그룹 컬럼 생성
 seoul_plot <- seoul |>
