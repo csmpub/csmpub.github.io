@@ -9,7 +9,7 @@ listing:
       - "!intro.qmd"
     categories: unnumbered
     fields: 
-      - date
+#      - date
       - title
       - description
     sort: 
