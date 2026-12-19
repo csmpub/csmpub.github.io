@@ -238,11 +238,22 @@
     ]
   },
   {
-    "objectID": "notes/gis.html#서울시-자치구-경계도",
-    "href": "notes/gis.html#서울시-자치구-경계도",
+    "objectID": "notes/gis.html#시도-경계도",
+    "href": "notes/gis.html#시도-경계도",
     "title": "국가기본도 경계",
-    "section": "서울시 자치구 경계도",
-    "text": "서울시 자치구 경계도",
+    "section": "시도 경계도",
+    "text": "시도 경계도\n자료 갱신일: 2026.11.12.",
+    "crumbs": [
+      "종합장",
+      "국가기본도 경계"
+    ]
+  },
+  {
+    "objectID": "notes/gis.html#시군구-경계도",
+    "href": "notes/gis.html#시군구-경계도",
+    "title": "국가기본도 경계",
+    "section": "시군구 경계도",
+    "text": "시군구 경계도\n자료 갱신일: 2026.11.12.\n\n서울특별시 자치구 경계도\n\n\n\n\n\n\n\n\n\n\n\n경기도 자치구 경계도",
     "crumbs": [
       "종합장",
       "국가기본도 경계"
