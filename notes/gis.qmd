@@ -120,7 +120,11 @@ gyeonggi_plot <- gyeonggi |>
   # 각 그리드에 자치구 이름 표시된 것 제거위해 폴리곤 병합하고 하이라이트 할 서울 인접시 컬럼 생성
   group_by(adzone_nm) |>
   summarize() |>
-  mutate(highlight = ifelse(adzone_nm %in% c("구리시", "하남시", "광명시", "과천시"), "강조 구역", "일반 구역"))
+  mutate(
+    highlight = ifelse(
+      adzone_nm %in% c("구리시", "하남시", "광명시", "과천시"), "강조 구역", "일반 구역"
+    )
+  )
 
 # 지도 시각화 (색상 강조 + 자치구 이름 라벨 추가)
 ggplot(data = gyeonggi_plot) +
