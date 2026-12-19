@@ -28,66 +28,60 @@ V-World(디지털트윈국토) shx 사용한 시도, 시군구, 읍면동 경계
 [자료 갱신일: 2026.11.12.]{.mark}
 
 ```{r}
-#| label: plot-whole-country
+#| label: plot-ctprvn
 #| echo: false
 #| message: false
+# load libraries
 library(sf)
 library(dplyr)
+library(purrr)
 library(ggplot2)
-
-# 서울특별시(11)
-Seoul <- "GIS/ngii_tn_ctprvn_bndry_11_202607.shx"
-# 전남광주통합특별시(12)
-Jeonnam_Gwangju <- "GIS/ngii_tn_ctprvn_bndry_12_202607.shx"
-
-# 부산광역시(26)
-Busan <- "GIS/ngii_tn_ctprvn_bndry_26_202607.shx"
-# 대구광역시(27)
-Daegu <- "GIS/ngii_tn_ctprvn_bndry_27_202607.shx"
-# 인천광역시(28)
-Incheon <- "GIS/ngii_tn_ctprvn_bndry_28_202607.shx"
-# 대전광역시(30)
-Daejeon <- "GIS/ngii_tn_ctprvn_bndry_30_202607.shx"
-# 울산광역시(31)
-Ulsan <- "GIS/ngii_tn_ctprvn_bndry_31_202607.shx"
-
-# 세종특별자치시(36)
-Sejong_si <- "GIS/ngii_tn_ctprvn_bndry_36_202607.shx"
-
-# 경기도(41)
-Gyeonggi_do <- "GIS/ngii_tn_ctprvn_bndry_41_202607.shx"
-# 강원특별자치도(51)
-Gangwon_do <- "GIS/ngii_tn_ctprvn_bndry_51_202607.shx"
-# 충청북도(43)
-Chungcheongbuk_do <- "GIS/ngii_tn_ctprvn_bndry_43_202607.shx"
-# 충청남도(44)
-Chungcheongnam_do <- "GIS/ngii_tn_ctprvn_bndry_44_202607.shx"
-# 전북특별자치도(52)
-Jeollabuk_do <- "GIS/ngii_tn_ctprvn_bndry_52_202607.shx"
-# 경상북도(47)
-Gyeongsangbuk_do <- "GIS/ngii_tn_ctprvn_bndry_47_202607.shx"
-# 경상남도(48)
-Gyeongsangnam_do <- "GIS/ngii_tn_ctprvn_bndry_48_202607.shx"
-# 제주특별자치도(50)
-Jeju_do <- "GIS/ngii_tn_ctprvn_bndry_50_202607.shx"
-
-map11 <- st_read(Seoul, quiet= TRUE, options = "ENCODING=CP949") |>
-  st_make_valid() |>
-  group_by(adzone_nm) |>
-  summarize()
-
-ggplot(data = map11) +
-  geom_sf(fill = "lightblue", color = "white", size = 0.2) +
+# point directory and set prefix/suffix of .shx file name
+d_nm <- "GIS/"
+f_pre <- "ngii_tn_ctprvn_bndry_"
+f_suf <- "_202607.shx"
+# city/province names and codes
+ctprvn_en <- c(
+  seoul = "11", jeonnam_gwangju = "12",
+  busan = "26", daegu = "27", incheon = "28",
+  daejeon = "30", ulsan = "31",
+  sejong_si = "36",
+  gyeonggi_do = "41", chungcheongbuk_do = "43", chungcheongnam_do = "44",
+  gyeongsangbuk_do = "47", gyeongsangnam_do = "48",
+  jeju_do = "50", gangwon_do = "51", jeollabuk_do = "52"
+)
+ctprvn_ko <- c(
+  `서울특별시` = "11", `전남광주통합특별시` = "12",
+  `부산광역시` = "26", `대구광역시` = "27", `인천광역시` = "28",
+  `대전광역시` = "30", `울산광역시` = "31",
+  `세종특별자치시` = "36",
+  `경기도` = "41", `충청북도` = "43", `충청남도` = "44",
+  `경상북도` = "47", `경상남도` = "48",
+  `제주특별자치도` = "50", `강원특별자치도` = "51", `전북특별자치도` = "52"
+)
+# define user function to read ".shx" file
+read_shx <- function(ctprvn_code, d_nm, f_pre, f_suf) {
+  st_read(paste0(d_nm, f_pre, ctprvn_code, f_suf), quiet = TRUE,
+          options = "ENCODING=CP949") |>
+    group_by(adzone_nm) |>
+    summarise()
+}
+# read ".shx" files and bind them
+sf <- ctprvn_en |>
+  map(\(x) read_shx(x, d_nm, f_pre, f_suf)) |>
+  bind_rows()
+# plot whole country map
+plt <- ggplot(data = sf) +
+  geom_sf(aes(fill = adzone_nm), color = "white", size = 0.2) +
   theme_void(base_family = "Apple SD 산돌고딕 Neo") +
-  labs(title = "서울특별시")
+  labs(title = "전국 지도")
 ```
-
 
 ## 시군구 경계도
 
 [자료 갱신일: 2026.11.12.]{.mark}
 
-### 서울시 자치구 경계도
+### 서울특별시 자치구 경계도
 
 ```{r}
 #| label: plot-seoul
@@ -98,23 +92,48 @@ seoul <- st_read(fi_shx, quiet = TRUE, options = "ENCODING=CP949")
 
 # 종로구·중구 강조용 그룹 컬럼 생성
 seoul_plot <- seoul |>
-  # 각 그리드에 자치구 이름 표시된 것 제거위해 폴리곤 병합하고 하이라이트 할 구 컬럼 생성
-  st_make_valid() |>
+  # 각 그리드에 자치구 이름 표시된 것 제거위해 폴리곤 병합
   group_by(adzone_nm) |>
-  summarize() |>
-  mutate(highlight = ifelse(adzone_nm %in% c("종로구", "중구"), "강조 구역", "일반 구역"))
+  summarize()
 
 # 지도 시각화 (색상 강조 + 자치구 이름 라벨 추가)
 ggplot(data = seoul_plot) +
+  geom_sf() +
+  # 자치구 이름 표시 (각 폴리곤의 중심에 텍스트 배치)
+  geom_sf_text(aes(label = adzone_nm), size = 3, color = "black") +
+  theme_void(base_family = "Apple SD 산돌고딕 Neo") +
+  labs(title = "서울특별시 자치구")
+```
+
+### 경기도 자치구 경계도
+
+```{r}
+#| label: plot-gyeonggi
+#| echo: false
+# 경기도 데이터 불러오기
+fi_shx <- "GIS/Boundary/ngii_tn_signgu_bndry_41_202607.shx"
+gyeonggi <- st_read(fi_shx, quiet = TRUE, options = "ENCODING=CP949")
+
+gyeonggi_plot <- gyeonggi |>
+  # 행정구 병합위해 필터링
+  filter(adzone_se != "ADD008") |>
+  # 각 그리드에 자치구 이름 표시된 것 제거위해 폴리곤 병합하고 하이라이트 할 서울 인접시 컬럼 생성
+  group_by(adzone_nm) |>
+  summarize() |>
+  mutate(highlight = ifelse(adzone_nm %in% c("구리시", "하남시", "광명시", "과천시"), "강조 구역", "일반 구역"))
+
+# 지도 시각화 (색상 강조 + 자치구 이름 라벨 추가)
+ggplot(data = gyeonggi_plot) +
   # 폴리곤 채우기 (강조 구역과 일반 구역 색상 분리)
   geom_sf(aes(fill = highlight), color = "white", size = 0.5) +
   # 자치구 이름 표시 (각 폴리곤의 중심에 텍스트 배치)
-  geom_sf_text(aes(label = adzone_nm), size = 3, color = "black") +
+  geom_sf_text(aes(label = adzone_nm), size = 2, color = "black") +
   # 강조 색상 수동 지정
   scale_fill_manual(
     values = c("강조 구역" = "#FF6B6B", "일반 구역" = "#E9ECEF"),
     name = "구분"
   ) +
   theme_void(base_family = "Apple SD 산돌고딕 Neo") +
-  labs(title = "서울특별시 자치구")
+  theme(legend.position = "none") +
+  labs(title = "경기도 자치구")
 ```
