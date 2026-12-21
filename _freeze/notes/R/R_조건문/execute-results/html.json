@@ -1,0 +1,15 @@
+{
+  "hash": "c4d21cc01f20156c4e3c64ff9f3145ef",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: R의 조건문\ndate: 2026-12-21\ncategories:\n    - R\n    - 조건문\n---\n\nR에서 사용하는 조건문\n\n### if elseif else\n\n#### 문법\n\n```r\nif (조건1) {\n   # 조건1 참일때\n} else if (조건2) {\n   # 조건1 거짓, 조건2 참일 때\n} else {\n   # 조건1, 조건2 모두 거짓일 때\n}\n```\n\n#### 예시\n\n\n::: {.cell}\n\n```{.r .cell-code}\nos <- Sys.info()[[\"sysname\"]]\n\nif (os == \"Darwin\") {\n  print(\"MacOS system\")\n} else if (os == \"windows\") {\n  print(\"Windows system\")\n} else if (os == \"SunOS\") {\n  print(\"Solaris system\")\n} else {\n  print(\"Linux system\")\n}\n```\n:::\n\n\n\n### ifelse()\n\n#### 문법\n\n```r\n# 벡터 전체에 요소별로 적용\nifelse(테스트, 참일때, 거짓일때)\n```\n\n#### 예시\n\n\n::: {.cell}\n\n```{.r .cell-code}\n# set knitr options\n# ---\n# knitr:\n#   opts_chunk:\n#     collapse: true\n#     comment: \"#>\"\n# ---\n# or\n# #| collapse: true\n# #| comment: \"#>\"\nscore <- c(82, 64, 50, 93, 58)\nifelse(score > 60, \"pass\", \"fail\")\n#> [1] \"pass\" \"pass\" \"fail\" \"pass\" \"fail\"\n```\n:::\n\n\n\n### dplyr::case_when()\n\n#### 문법\n\n```r\nlibrary(dplyr)\n\ncase_when(\n    is.na(x) ~ \"결측인 경우\",\n    조건 ~ \"해당 조건\",\n    .default = \"기본 값\"\n)\n```\n\n#### 예시\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(dplyr)\n\nscore <- c(82, NA, 64, 50, 93, 58)\ncase_when(\n  is.na(score) ~ \"Absent\",\n  score > 90 ~ \"Grade A\",\n  score > 80 ~ \"Grade B\",\n  score > 70 ~ \"Grade C\",\n  score > 50 ~ \"Grade D\",\n  .default = \"Fail\"\n)\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] \"Grade B\" \"Absent\"  \"Grade D\" \"Fail\"    \"Grade A\" \"Grade D\"\n```\n\n\n:::\n:::\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -86,6 +86,7 @@ library(readr)
 library(dplyr)
 library(ggplot2)
 library(sf)
+
 signgu <- read_rds("GIS/feature_signgu.rds.gz")
 
 # 그리드로 분리된 구 하나로 통합하고 마포, 용산, 성동 하이라이트

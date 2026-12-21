@@ -1,0 +1,106 @@
+---
+title: R의 조건문
+date: 2026-12-21
+categories:
+    - R
+    - 조건문
+---
+
+R에서 사용하는 조건문
+
+### if elseif else
+
+#### 문법
+
+```r
+if (조건1) {
+   # 조건1 참일때
+} else if (조건2) {
+   # 조건1 거짓, 조건2 참일 때
+} else {
+   # 조건1, 조건2 모두 거짓일 때
+}
+```
+
+#### 예시
+
+```{r}
+#| label: example-if-elseif-else
+#| eval: false
+
+os <- Sys.info()[["sysname"]]
+
+if (os == "Darwin") {
+  print("MacOS system")
+} else if (os == "windows") {
+  print("Windows system")
+} else if (os == "SunOS") {
+  print("Solaris system")
+} else {
+  print("Linux system")
+}
+```
+
+
+### ifelse()
+
+#### 문법
+
+```r
+# 벡터 전체에 요소별로 적용
+ifelse(테스트, 참일때, 거짓일때)
+```
+
+#### 예시
+
+```{r}
+#| label: example-ifelse
+#| collapse: true
+#| comment: "#>" 
+# set knitr options
+# ---
+# knitr:
+#   opts_chunk:
+#     collapse: true
+#     comment: "#>"
+# ---
+# or
+# #| collapse: true
+# #| comment: "#>"
+score <- c(82, 64, 50, 93, 58)
+ifelse(score > 60, "pass", "fail")
+```
+
+
+### dplyr::case_when()
+
+#### 문법
+
+```r
+library(dplyr)
+
+case_when(
+    is.na(x) ~ "결측인 경우",
+    조건 ~ "해당 조건",
+    .default = "기본 값"
+)
+```
+
+#### 예시
+
+```{r}
+#| label: example-case-when
+#| message: false
+library(dplyr)
+
+score <- c(82, NA, 64, 50, 93, 58)
+case_when(
+  is.na(score) ~ "Absent",
+  score > 90 ~ "Grade A",
+  score > 80 ~ "Grade B",
+  score > 70 ~ "Grade C",
+  score > 50 ~ "Grade D",
+  .default = "Fail"
+)
+```
+
