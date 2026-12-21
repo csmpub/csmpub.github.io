@@ -56,20 +56,37 @@ ifelse(테스트, 참일때, 거짓일때)
 ```{r}
 #| label: example-ifelse
 #| collapse: true
-#| comment: "#>" 
-# set knitr options
-# ---
-# knitr:
-#   opts_chunk:
-#     collapse: true
-#     comment: "#>"
-# ---
-# or
-# #| collapse: true
-# #| comment: "#>"
+#| comment: "#>"
+# 이 코드청크 옵션: 다음 knitr options 참조
 score <- c(82, 64, 50, 93, 58)
 ifelse(score > 60, "pass", "fail")
 ```
+
+::: {.callout-tip}
+
+## knitr options
+
+::: {.list-table}
+
+- - 'document yml'에서 설정
+  - 'chunk option'으로 설정
+
+- - ```
+    ---
+    knitr:
+      opts_chunk:
+        collapse: true
+        comment: "#>"
+    ---
+    ```
+  - ```
+    #| collapse: true
+    #| comment: "#>"
+    ```
+
+:::
+
+:::
 
 
 ### dplyr::case_when()
