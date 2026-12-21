@@ -25,6 +25,7 @@ V-World(디지털트윈국토) shx 사용한 시도, 시군구, 읍면동 경계
 
 [자료 갱신일: 2026.11.12.]{.mark}
 
+
 ## 데이터 생성
 
 ```{r}
@@ -34,14 +35,16 @@ library(sf)
 library(tidyverse)
 library(stringi)
 library(fs)
-# 시도
+
+# 시도 경계
 d_ctprvn <-
   stri_trans_nfc(dir_ls(path = "GIS/시도경계", type = "directory"))
 ctprvn_sf <- d_ctprvn |>
   map(read_sf, options = "ENCODING=CP949")
 names(ctprvn_sf) <- str_extract(d_ctprvn, "[^_]+$")
 write_rds(ctprvn_sf, "GIS/feature_ctprvn.rds.gz", compress = "gz")
-# 시군구
+
+# 시군구 경계
 d_signgu <-
   stri_trans_nfc(dir_ls(path = "GIS/시군구경계", type = "directory"))
 signgu_sf <- d_signgu |>
@@ -54,6 +57,9 @@ write_rds(signgu_sf, "GIS/feature_signgu.rds.gz", compress = "gz")
 
 [다운로드 시군구 simple feature 데이터](/GIS/feature_signgu.rds.gz){download=""}
 
+
+## 데이터 활용
+
 ### 시도구역경계
 
 ```{r}
@@ -63,20 +69,48 @@ library(dplyr)
 library(readr)
 library(ggplot2)
 library(sf)
-country <- bind_rows(read_rds("GIS/feature_ctprvn.rds.gz"))
-ggplot(data = country) + geom_sf()
-```
 
+# 전국 데이터 생성
+country <- bind_rows(read_rds("GIS/feature_ctprvn.rds.gz"))
+
+# 단순 시각화 (그리드 제거하지 않음)
+ggplot(data = country) +
+  geom_sf(aes(fill = adzone_nm))
+```
 
 ### 시군구구역경계
 
 ```{r}
 #| label: seoul-signgu
 library(readr)
+library(dplyr)
 library(ggplot2)
 library(sf)
 signgu <- read_rds("GIS/feature_signgu.rds.gz")
-seoul <- signgu$`서울`
-ggplot(data = seoul) + geom_sf()
-```
 
+# 그리드로 분리된 구 하나로 통합하고 마포, 용산, 성동 하이라이트
+seoul <- signgu$`서울` |>
+  group_by(adzone_nm) |>
+  summarise() |>
+  mutate(
+    highlight = ifelse(
+      adzone_nm %in% c("마포구", "용산구", "성동구"), "마용성", "기타"
+    )
+  )
+
+# macOS에서 한글이 깨지는 문제 처리
+if (Sys.info()[["sysname"]] == "Darwin") {
+  theme_set(theme_gray(base_family = "Apple SD 산돌고딕 Neo"))
+}
+
+# 지도 시각화
+ggplot(data = seoul) +
+  geom_sf(aes(fill = highlight)) +
+  geom_sf_text(aes(label = adzone_nm), size = 3) +
+  scale_fill_manual(
+    values = c("마용성" = "#ff6b6b", "기타" = "#e9ecef"),
+    name = "구분"
+  ) +
+  theme(legend.position = "none") +
+  theme(axis.title = element_blank())
+```
