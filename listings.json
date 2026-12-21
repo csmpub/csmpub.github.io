@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/notes/R/R_조건문.html",
       "/notes/v_world.html",
       "/notes/Quarto/Markdown/links-lists.html",
       "/notes/Quarto/Markdown/callout.html",

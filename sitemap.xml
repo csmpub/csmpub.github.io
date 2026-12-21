@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.csmpub.com/notes/v_world.html</loc>
-    <lastmod>2026-12-21T08:14:54.871Z</lastmod>
+    <lastmod>2026-12-21T08:28:36.331Z</lastmod>
   </url>
   <url>
     <loc>https://www.csmpub.com/notes/Quarto/Markdown/qmd-table.html</loc>
@@ -17,20 +17,24 @@
     <lastmod>2026-12-21T06:41:43.051Z</lastmod>
   </url>
   <url>
-    <loc>https://www.csmpub.com/notes/system_config/SurfaceGo.html</loc>
-    <lastmod>2026-12-21T06:41:43.051Z</lastmod>
+    <loc>https://www.csmpub.com/notes/R/R_조건문.html</loc>
+    <lastmod>2026-12-21T11:56:46.121Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.csmpub.com/notes/system_config/config_bash.html</loc>
+    <lastmod>2026-12-21T06:41:43.052Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.csmpub.com/index.html</loc>
+    <lastmod>2026-12-21T11:58:35.388Z</lastmod>
   </url>
   <url>
     <loc>https://www.csmpub.com/drafts/수학자는_끝인가.html</loc>
     <lastmod>2026-12-21T06:41:43.048Z</lastmod>
   </url>
   <url>
-    <loc>https://www.csmpub.com/index.html</loc>
-    <lastmod>2026-12-21T08:14:57.805Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.csmpub.com/notes/system_config/config_bash.html</loc>
-    <lastmod>2026-12-21T06:41:43.052Z</lastmod>
+    <loc>https://www.csmpub.com/notes/system_config/SurfaceGo.html</loc>
+    <lastmod>2026-12-21T06:41:43.051Z</lastmod>
   </url>
   <url>
     <loc>https://www.csmpub.com/notes/Quarto/Markdown/qmd-shortcode.html</loc>
