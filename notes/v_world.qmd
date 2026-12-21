@@ -50,9 +50,9 @@ names(signgu_sf) <- str_extract(d_signgu, "[^_]+$")
 write_rds(signgu_sf, "GIS/feature_signgu.rds.gz", compress = "gz")
 ```
 
-[다운로드 시도 simple feature 데이터](GIS/feature_ctprvn.rds.gz){download=""}
+[다운로드 시도 simple feature 데이터](/GIS/feature_ctprvn.rds.gz){download=""}
 
-[다운로드 시군구 simple feature 데이터](GIS/feature_signgu.rds.gz){download=""}
+[다운로드 시군구 simple feature 데이터](/GIS/feature_signgu.rds.gz){download=""}
 
 ### 시도구역경계
 
