@@ -80,6 +80,8 @@ ggplot(data = country) +
 
 ### 시군구구역경계
 
+#### 서울특별시
+
 ```{r}
 #| label: seoul-signgu
 library(readr)
@@ -115,3 +117,37 @@ ggplot(data = seoul) +
   theme(legend.position = "none") +
   theme(axis.title = element_blank())
 ```
+
+
+#### 서울, 인천, 경기도
+
+```{r}
+#| label: metro-signgu
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(sf)
+
+signgu <- read_rds("GIS/feature_signgu.rds.gz")
+
+seoul <- signgu$`서울` |>
+  group_by(adzone_nm) |>
+  summarise()
+
+incheon <- signgu$`인천` |>
+  group_by(adzone_nm) |>
+  summarise()
+
+gyeonggi <- signgu$`경기` |>
+  filter(adzone_se == "ADD006" | str_detect(adzone_nm, "시")) |>
+  group_by(adzone_nm) |>
+  summarise()
+
+metro <- bind_rows(seoul, incheon, gyeonggi)
+
+ggplot(data = metro) +
+  geom_sf() +
+  geom_sf_text(aes(label = adzone_nm), size = 1) +
+  theme(axis.title = element_blank())
+```
+
