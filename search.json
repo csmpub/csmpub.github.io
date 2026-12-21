@@ -26,7 +26,18 @@
     "href": "notes/v_world.html#데이터-생성",
     "title": "국가기본도 경계",
     "section": "데이터 생성",
-    "text": "데이터 생성\n\nlibrary(sf)\nlibrary(tidyverse)\nlibrary(stringi)\nlibrary(fs)\n# 시도\nd_ctprvn &lt;-\n  stri_trans_nfc(dir_ls(path = \"GIS/시도경계\", type = \"directory\"))\nctprvn_sf &lt;- d_ctprvn |&gt;\n  map(read_sf, options = \"ENCODING=CP949\")\nnames(ctprvn_sf) &lt;- str_extract(d_ctprvn, \"[^_]+$\")\nwrite_rds(ctprvn_sf, \"GIS/feature_ctprvn.rds.gz\", compress = \"gz\")\n# 시군구\nd_signgu &lt;-\n  stri_trans_nfc(dir_ls(path = \"GIS/시군구경계\", type = \"directory\"))\nsigngu_sf &lt;- d_signgu |&gt;\n  map(read_sf, options = \"ENCODING=CP949\")\nnames(signgu_sf) &lt;- str_extract(d_signgu, \"[^_]+$\")\nwrite_rds(signgu_sf, \"GIS/feature_signgu.rds.gz\", compress = \"gz\")\n\n다운로드 시도 simple feature 데이터\n다운로드 시군구 simple feature 데이터\n\n시도구역경계\n\nlibrary(dplyr)\nlibrary(readr)\nlibrary(ggplot2)\nlibrary(sf)\ncountry &lt;- bind_rows(read_rds(\"GIS/feature_ctprvn.rds.gz\"))\nggplot(data = country) + geom_sf()\n\n\n\n\n\n\n\n\n\n\n시군구구역경계\n\nlibrary(readr)\nlibrary(ggplot2)\nlibrary(sf)\nsigngu &lt;- read_rds(\"GIS/feature_signgu.rds.gz\")\nseoul &lt;- signgu$`서울`\nggplot(data = seoul) + geom_sf()",
+    "text": "데이터 생성\n\nlibrary(sf)\nlibrary(tidyverse)\nlibrary(stringi)\nlibrary(fs)\n\n# 시도 경계\nd_ctprvn &lt;-\n  stri_trans_nfc(dir_ls(path = \"GIS/시도경계\", type = \"directory\"))\nctprvn_sf &lt;- d_ctprvn |&gt;\n  map(read_sf, options = \"ENCODING=CP949\")\nnames(ctprvn_sf) &lt;- str_extract(d_ctprvn, \"[^_]+$\")\nwrite_rds(ctprvn_sf, \"GIS/feature_ctprvn.rds.gz\", compress = \"gz\")\n\n# 시군구 경계\nd_signgu &lt;-\n  stri_trans_nfc(dir_ls(path = \"GIS/시군구경계\", type = \"directory\"))\nsigngu_sf &lt;- d_signgu |&gt;\n  map(read_sf, options = \"ENCODING=CP949\")\nnames(signgu_sf) &lt;- str_extract(d_signgu, \"[^_]+$\")\nwrite_rds(signgu_sf, \"GIS/feature_signgu.rds.gz\", compress = \"gz\")\n\n다운로드 시도 simple feature 데이터\n다운로드 시군구 simple feature 데이터",
+    "crumbs": [
+      "종합장",
+      "국가기본도 경계"
+    ]
+  },
+  {
+    "objectID": "notes/v_world.html#데이터-활용",
+    "href": "notes/v_world.html#데이터-활용",
+    "title": "국가기본도 경계",
+    "section": "데이터 활용",
+    "text": "데이터 활용\n\n시도구역경계\n\nlibrary(dplyr)\nlibrary(readr)\nlibrary(ggplot2)\nlibrary(sf)\n\n# 전국 데이터 생성\ncountry &lt;- bind_rows(read_rds(\"GIS/feature_ctprvn.rds.gz\"))\n\n# 단순 시각화 (그리드 제거하지 않음)\nggplot(data = country) +\n  geom_sf(aes(fill = adzone_nm))\n\n\n\n\n\n\n\n\n\n\n시군구구역경계\n\nlibrary(readr)\nlibrary(dplyr)\nlibrary(ggplot2)\nlibrary(sf)\nsigngu &lt;- read_rds(\"GIS/feature_signgu.rds.gz\")\n\n# 그리드로 분리된 구 하나로 통합하고 마포, 용산, 성동 하이라이트\nseoul &lt;- signgu$`서울` |&gt;\n  group_by(adzone_nm) |&gt;\n  summarise() |&gt;\n  mutate(\n    highlight = ifelse(\n      adzone_nm %in% c(\"마포구\", \"용산구\", \"성동구\"), \"마용성\", \"기타\"\n    )\n  )\n\n# macOS에서 한글이 깨지는 문제 처리\nif (Sys.info()[[\"sysname\"]] == \"Darwin\") {\n  theme_set(theme_gray(base_family = \"Apple SD 산돌고딕 Neo\"))\n}\n\n# 지도 시각화\nggplot(data = seoul) +\n  geom_sf(aes(fill = highlight)) +\n  geom_sf_text(aes(label = adzone_nm), size = 3) +\n  scale_fill_manual(\n    values = c(\"마용성\" = \"#ff6b6b\", \"기타\" = \"#e9ecef\"),\n    name = \"구분\"\n  ) +\n  theme(legend.position = \"none\") +\n  theme(axis.title = element_blank())",
     "crumbs": [
       "종합장",
       "국가기본도 경계"
