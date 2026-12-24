@@ -31,6 +31,8 @@ V-World(디지털트윈국토) shx 사용한 시도, 시군구, 읍면동 경계
 ```{r}
 #| label: simple-feature
 #| message: false
+#| eval: false
+#| code-fold: true
 library(sf)
 library(tidyverse)
 library(stringi)
@@ -42,7 +44,8 @@ d_ctprvn <-
 ctprvn_sf <- d_ctprvn |>
   map(read_sf, options = "ENCODING=CP949")
 names(ctprvn_sf) <- str_extract(d_ctprvn, "[^_]+$")
-write_rds(ctprvn_sf, "GIS/feature_ctprvn.rds.gz", compress = "gz")
+write_rds(ctprvn_sf, "GIS/feature_ctprvn.rds.xz",
+          compress = "xz", compression = 9L)
 
 # 시군구 경계
 d_signgu <-
@@ -50,12 +53,13 @@ d_signgu <-
 signgu_sf <- d_signgu |>
   map(read_sf, options = "ENCODING=CP949")
 names(signgu_sf) <- str_extract(d_signgu, "[^_]+$")
-write_rds(signgu_sf, "GIS/feature_signgu.rds.gz", compress = "gz")
+write_rds(signgu_sf, "GIS/feature_signgu.rds.xz",
+          compress = "xz", compression = 9L)
 ```
 
-[다운로드 시도 simple feature 데이터](/GIS/feature_ctprvn.rds.gz){download=""}
+[다운로드 시도 simple feature 데이터](/GIS/feature_ctprvn.rds.xz){download=""}
 
-[다운로드 시군구 simple feature 데이터](/GIS/feature_signgu.rds.gz){download=""}
+[다운로드 시군구 simple feature 데이터](/GIS/feature_signgu.rds.xz){download=""}
 
 
 ## 데이터 활용
@@ -71,7 +75,7 @@ library(ggplot2)
 library(sf)
 
 # 전국 데이터 생성
-country <- bind_rows(read_rds("GIS/feature_ctprvn.rds.gz"))
+country <- bind_rows(read_rds("GIS/feature_ctprvn.rds.xz"))
 
 # 단순 시각화 (그리드 제거하지 않음)
 ggplot(data = country) +
@@ -89,7 +93,7 @@ library(dplyr)
 library(ggplot2)
 library(sf)
 
-signgu <- read_rds("GIS/feature_signgu.rds.gz")
+signgu <- read_rds("GIS/feature_signgu.rds.xz")
 
 # 그리드로 분리된 구 하나로 통합하고 마포, 용산, 성동 하이라이트
 seoul <- signgu$`서울` |>
@@ -128,7 +132,7 @@ library(dplyr)
 library(ggplot2)
 library(sf)
 
-signgu <- read_rds("GIS/feature_signgu.rds.gz")
+signgu <- read_rds("GIS/feature_signgu.rds.xz")
 
 seoul <- signgu$`서울` |>
   group_by(adzone_nm) |>
@@ -139,7 +143,7 @@ incheon <- signgu$`인천` |>
   summarise()
 
 gyeonggi <- signgu$`경기` |>
-  filter(adzone_se == "ADD006" | str_detect(adzone_nm, "시")) |>
+  filter(adzone_se == "ADD006" | adzone_nm == "부천시" | adzone_nm == "고양시") |>
   group_by(adzone_nm) |>
   summarise()
 

@@ -4,6 +4,7 @@ project:
   resources:
     - CNAME
     - "*.rds.gz"
+    - "*.rds.xz"
 
 execute: 
   freeze: auto
