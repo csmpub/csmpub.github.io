@@ -47,4 +47,4 @@ format:
 lang: ko
 language: korean.yml
 
-date-format: "YY.MM.DD"
+date-format: "YYYY년 MM월 DD일"

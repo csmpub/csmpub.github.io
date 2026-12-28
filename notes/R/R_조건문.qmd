@@ -4,6 +4,8 @@ date: 2026-12-21
 categories:
     - R
     - 조건문
+toc: true
+toc-expand: true
 ---
 
 R에서 사용하는 조건문
@@ -108,6 +110,7 @@ case_when(
 ```{r}
 #| label: example-case-when
 #| message: false
+#| collapse: true
 library(dplyr)
 
 score <- c(82, NA, 64, 50, 93, 58)
