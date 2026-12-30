@@ -6,6 +6,7 @@ categories:
     - 한글
 toc: true
 toc-expand: true
+draft: ture
 ---
 
 R에서 한글 사용할 때 유의 사항

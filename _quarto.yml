@@ -11,6 +11,7 @@ execute:
 
 website:
   title: "Wintree's"
+  draft-mode: visible
   navbar:
 #    title: false
     left: 
