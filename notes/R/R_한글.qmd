@@ -1,0 +1,55 @@
+---
+title: R에서 한글 사용
+date: 2026-12-28
+categories:
+    - R
+    - 한글
+toc: true
+toc-expand: true
+---
+
+R에서 한글 사용할 때 유의 사항
+
+(내용 추가 및 정리)
+
+### 데이터 파일
+
+#### 인코딩 확인
+
+```r
+library(readr)
+guess_incoding("path/to/file.csv")
+```
+
+#### 인코딩에 맞추어 읽기
+
+##### 기본 package `utils`
+
+```r
+read.csv("path/to/file.csv", fileEncoding = "UTF-8")
+read.csv("path/to/file.csv", fileEncoding = "EUC-KR")
+```
+
+##### 확장 package `readr`
+
+```r
+read_csv("path/to/file.csv", locale = locale(encoding = "UTF-8"))
+read_csv("path/to/file.csv", locale = locale(encoding = "EUC-KR"), show_col_types = FALSE)
+```
+
+### 변수 이름
+
+#### tibble vs. data frame
+
+티블은 데이터 프레임에 비해 특수 문자 사용이 자유로운 편
+
+
+### 파일 이름 nfc vs.
+
+조합형(macOS), 완성형(Windows, Linux) 간 차이로 한글 파일명이 자모로 풀어져 보임
+
+### 그래프 출력
+
+#### macOS
+
+font family 지정 필요

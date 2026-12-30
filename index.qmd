@@ -7,7 +7,7 @@ listing:
       - notes
       - "!index.qmd"
       - "!intro.qmd"
-    categories: unnumbered
+    categories: cloud
     fields: 
 #      - date
       - title
