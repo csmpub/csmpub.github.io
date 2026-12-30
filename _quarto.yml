@@ -41,9 +41,8 @@ format:
   html:
     respect-user-color-scheme: true
     theme:
-      dark: [darkly, csmpub-dark.scss]
-      light: [darkly, csmpub-light.scss]
-# flatkly - darkly / cosmo - cyborg / lumen - slate / yeti - uperhero
+      light: lumen
+      dark:  slate
 
 lang: ko
 language: korean.yml
